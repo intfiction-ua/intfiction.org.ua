@@ -44,5 +44,19 @@
   "resolutions": {
     "lmdb@npm:2.5.2": "npm:3.5.11",
     "lmdb@npm:2.5.3": "npm:3.5.11"
+  },
+  "allowScripts": {
+    "core-js@2.6.12": true,
+    "core-js@3.37.1": true,
+    "core-js-pure@3.37.1": true,
+    "es5-ext@0.10.64": true,
+    "gatsby@5.13.6": true,
+    "gatsby-cli@5.13.3": true,
+    "lmdb@2.5.2": true,
+    "lmdb@2.5.3": true,
+    "lmdb@3.5.11": true,
+    "gatsby-telemetry@4.13.1": true,
+    "msgpackr-extract@3.0.3": true,
+    "sharp@0.32.6": true
   }
 }
