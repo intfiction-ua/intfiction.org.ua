@@ -34,6 +34,15 @@ const filesGarden = {
   },
 };
 
+const filesGames = {
+  resolve: 'gatsby-source-filesystem',
+  options: {
+    name: 'game',
+    path: './content/game',
+    ignore: [ '**/README.md' ],
+  },
+};
+
 const gatsbyPluginSass = {
   resolve: 'gatsby-plugin-sass',
   options: {},
@@ -181,6 +190,7 @@ module.exports = {
     filesArticles,
     filesPages,
     filesGarden,
+    filesGames,
     'gatsby-plugin-react-helmet',
     gatsbyPluginFeed,
     gatsbyPluginSass,

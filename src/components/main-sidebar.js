@@ -26,9 +26,13 @@ const Sidebar = () => (
     <SidebarTile icon="/images/bookshelf.png">
       <Link to="/page/selected-works/" className="subtitle is-fullwidth">Обрані твори</Link>
     </SidebarTile>
+    <SidebarTile icon="/images/archive-research.png">
+      <Link to="/games/" className="subtitle">Каталог творів</Link>
+    </SidebarTile>
     <SidebarTile icon="/images/maze.png">
       <Link to="/garden/" className="subtitle">Новини</Link>
     </SidebarTile>
+
     <SidebarTile icon="/images/papers.png">
       <Link to="/articles/" className="subtitle">Статті</Link>
     </SidebarTile>

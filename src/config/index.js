@@ -29,6 +29,8 @@ const config = {
   siteLanguage: 'uk',
   siteLocale: 'uk_UA',
   gtagId: 'G-BTT1N2WZZT', // Google Analytics tag
+  // Google Apps Script web app that receives /games/submit/ (see scripts/games-form/README.md)
+  gamesFormUrl: '',
 };
 
 module.exports = config;

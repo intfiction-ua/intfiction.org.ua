@@ -3,6 +3,7 @@ const path = require('path');
 const articles = require('./articles');
 const pages = require('./pages');
 const garden = require('./garden');
+const games = require('./games');
 
 async function templateBuilder({ graphql, actions }) {
   const { createPage } = actions;
@@ -22,6 +23,7 @@ async function templateBuilder({ graphql, actions }) {
   await buildByTemplate(articles);
   await buildByTemplate(pages);
   await buildByTemplate(garden);
+  await buildByTemplate(games);
 }
 
 module.exports = templateBuilder;
