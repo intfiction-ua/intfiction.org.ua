@@ -9,7 +9,8 @@
     "build": "gatsby build",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "import-itch": "node scripts/import-itch.js"
   },
   "dependencies": {
     "bulma": "1.0.4",
