@@ -18,7 +18,7 @@ const Garden = ({ pageContext, data }) => (
           />
           <Pagination context={pageContext} />
         </div>
-        <div className="column is-3">
+        <div className="column menu is-3">
           <GardenDatesList context={pageContext} />
         </div>
       </div>

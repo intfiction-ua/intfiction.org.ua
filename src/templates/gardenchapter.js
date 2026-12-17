@@ -17,7 +17,7 @@ const GardenChapter = ({ pageContext, data }) => (
             context={pageContext}
           />
         </div>
-        <div className="column is-3">
+        <div className="column menu is-3">
           <GardenDatesList context={pageContext} />
         </div>
       </div>

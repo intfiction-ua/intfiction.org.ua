@@ -1,33 +1,25 @@
 @charset "utf-8";
 
-//@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-//@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+// let's make optimization later
+@use "bulma/sass" with (
+  $primary: #4281A4,
+  $info: #9CAFB7,
+  $warning: #FFD082,
+  $danger: #FE938C,
+  $body-line-height: 1.6,
+  $family-primary: ('Fira Sans Condensed', 'Arial', sans-serif),
+  $family-secondary: ('Noto Serif', "Georgia", serif),
+  $family-code: ('Fira Mono', monospace),
+  $notification-radius: 2px,
+  $notification-padding: 1rem 1.5rem 1rem 1rem
+);
+@use "bulma/sass/utilities/mixins" as mx;
 
-// Lora
-// @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
-// Noto Serif
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Mono:wght@400;700&display=swap');
-
-$primary: #4281A4;
-$info: #9CAFB7;
-//$warning: #EAD2AC;
-$warning: #FFD082;
-$danger: #FE938C;
 $link-hover: #990000;
 
-//$body-background-color: #fefdfa;
-$body-line-height: 1.6;
-$family-primary: 'Fira Sans Condensed', 'Arial', sans-serif;
-$family-secondary: 'Noto Serif', "Georgia", serif;
-$family-monospace: 'Fira Mono', monospace;
-
-// $box-shadow: none;
-$notification-radius: 2px;
-$notification-padding: 1rem 1.5rem 1rem 1rem;
-
-// let's make optimization later
-@import "~bulma/bulma.sass";
+a:hover {
+  color: $link-hover;
+}
 
 #intfiction-logo {
   border: 3px solid #FFFFFF;
@@ -39,16 +31,16 @@ $notification-padding: 1rem 1.5rem 1rem 1rem;
 
 .hoverable_link {
   :hover {
-    color: $link;
+    color: var(--bulma-link);
   }
 }
 
 code {
-  color: $link-dark;
+  color: var(--bulma-link-dark);
 }
 
 .intfiction-sidebar-tile {
-  @include mobile {
+  @include mx.mobile {
     margin: 0rem !important;
     padding: 0.75rem 2.5rem 0.75rem 1.5rem;
   }
@@ -60,9 +52,13 @@ code {
   flex-shrink: unset;
 }
 
+.intfiction-navbar-title:hover {
+  color: var(--bulma-navbar-item-color);
+}
+
 // margins
 .intfiction-sidebar {
-  @include mobile {
+  @include mx.mobile {
     margin-top: -1.5rem;
   }
 }
@@ -77,7 +73,7 @@ code {
   background-position: center;
   text-align: center;
   padding: 1rem;
-  @include mobile {
+  @include mx.mobile {
     margin-top: -1.5rem;
   }
 }

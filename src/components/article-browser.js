@@ -12,7 +12,7 @@ const ArticleBrowser = ({ data, context }) => (
         <ArticleList articles={data} />
         <Pagination context={context} />
       </div>
-      <div className="column is-3">
+      <div className="column menu is-3">
         <CategoriesList context={context} />
         <TagsList context={context} />
       </div>
