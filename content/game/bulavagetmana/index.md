@@ -1,7 +1,6 @@
 ---
 title: "Булава гетьмана"
 year: 2024
-year: 
 authors:
     - "Костянтин Таро"
 engine: "Twine"
