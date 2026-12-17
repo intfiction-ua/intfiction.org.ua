@@ -3,11 +3,36 @@ import { graphql, Link } from 'gatsby';
 import Layout from '../layout';
 import SEO from '../components/seo';
 import GameCover from '../components/game-cover';
-import { GameByline, GameTags } from '../components/game-card';
 import config from '../config';
 import {
-  PRIMARY_LINKS, joinNames, linkLabel,
+  PRIMARY_LINKS, joinNames, linkLabel, platformLabel, statusLabel,
 } from '../utils/games';
+
+// "Characteristics" table next to the cover: one labelled row per known field
+const GameFacts = ({ frontmatter: fm }) => {
+  const tr = fm.translation;
+  const rows = [
+    [ 'Оригінал', tr && tr.original_title && `«${tr.original_title}»` ],
+    [ 'Рік', fm.year ],
+    [ 'Рушій', fm.engine ],
+    [ 'Платформи', (fm.platforms || []).map(platformLabel).join(', ') ],
+    [ 'Жанри', joinNames(fm.genres) ],
+    [ 'Статус', fm.status && fm.status !== 'complete' && statusLabel(fm.status) ],
+  ].filter(([ , value ]) => value);
+  if (rows.length === 0) return null;
+  return (
+    <table className="table is-narrow is-size-7 mb-4">
+      <tbody>
+        {rows.map(([ label, value ]) => (
+          <tr key={label}>
+            <th className="is-narrow pr-5 has-text-grey-dark">{label}</th>
+            <td>{value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+};
 
 const JsonLd = ({ game }) => {
   const { frontmatter: fm, fields, excerpt } = game;
@@ -36,6 +61,7 @@ const Game = ({ data }) => {
   const primary = PRIMARY_LINKS.flatMap((type) => links.filter((l) => l.type === type));
   const secondary = links.filter((l) => !PRIMARY_LINKS.includes(l.type));
   const tr = fm.translation;
+  const authors = joinNames((tr && tr.original_authors) || fm.authors);
 
   return (
     <Layout>
@@ -59,36 +85,37 @@ const Game = ({ data }) => {
             <GameCover title={fm.title} cover={fm.cover} />
           </div>
           <div className="column">
-            <h1 className="title is-3 mb-3">{fm.title}</h1>
-            <p className="is-size-5 mb-3"><GameByline frontmatter={fm} /></p>
-            <GameTags frontmatter={fm} />
+            <h1 className="title is-3 mb-2">{fm.title}</h1>
+            {(authors || (tr && tr.translators)) && (
+              <p className="subtitle is-5 mb-4">
+                {authors}
+                {tr && tr.translators && (
+                  <span className="has-text-grey">{authors && ' · '}переклад: {joinNames(tr.translators)}</span>
+                )}
+              </p>
+            )}
+            <GameFacts frontmatter={fm} />
             {fm.status === 'unavailable' && (
               <p className="notification is-danger is-light is-size-7 p-3 mt-3">
                 Твір більше недоступний за оригінальним посиланням.
               </p>
             )}
-            {primary.length > 0 && (
+            {(primary.length > 0 || (tr && tr.original_url)) && (
               <div className="buttons mt-3">
                 {primary.map((l) => (
                   <a key={l.url} className="button is-primary" href={l.url} target="_blank" rel="noopener noreferrer">
                     {linkLabel(l)}
                   </a>
                 ))}
+                {tr && tr.original_url && (
+                  <a className="button is-light" href={tr.original_url} target="_blank" rel="noopener noreferrer">
+                    Оригінал
+                  </a>
+                )}
               </div>
             )}
           </div>
         </article>
-
-        {tr && (
-          <div className="notification is-info is-light">
-            Це переклад твору <strong>«{tr.original_title || fm.title}»</strong>
-            {tr.original_authors && <> ({joinNames(tr.original_authors)})</>}.
-            {tr.translators && <> Переклад: {joinNames(tr.translators)}.</>}
-            {tr.original_url && (
-              <> <a href={tr.original_url} target="_blank" rel="noopener noreferrer">Оригінал</a>.</>
-            )}
-          </div>
-        )}
 
         <div className="content is-family-secondary" dangerouslySetInnerHTML={{ __html: game.html }} />
 

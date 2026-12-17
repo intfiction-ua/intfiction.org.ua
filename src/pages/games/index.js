@@ -9,10 +9,14 @@ import GameCard from '../../components/game-card';
 import {
   matchesQuery, platformLabel, searchText,
 } from '../../utils/games';
+import { PLATFORMS } from '../../utils/games-keys';
+
+const NO_ENGINE = 'none';
+const engineLabel = (e) => (e === NO_ENGINE ? 'Невідомо' : e);
 
 const FILTER_KEYS = [ 'q', 'type', 'engine', 'platform', 'genre', 'sort' ];
 const EMPTY_FILTERS = {
-  q: '', type: '', engine: '', platform: '', genre: '', sort: 'title',
+  q: '', type: '', engine: '', platform: '', genre: '', sort: 'random',
 };
 
 const uniqueValues = (games, pick) => [ ...new Set(games.flatMap(pick).filter(Boolean)) ]
@@ -43,6 +47,12 @@ const GamesCatalog = ({ data }) => {
 
   const [ filters, setFilters ] = useState(EMPTY_FILTERS);
 
+  // random keys are assigned after mount, so server and client markup match
+  const [ randomKeys, setRandomKeys ] = useState(null);
+  useEffect(() => {
+    setRandomKeys(new Map(games.map((g) => [ g.fields.slug, Math.random() ])));
+  }, [ games ]);
+
   // restore filters from the URL, so a filtered list can be shared by link
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -65,8 +75,10 @@ const GamesCatalog = ({ data }) => {
 
   const update = (key) => (value) => applyFilters({ ...filters, [key]: value });
 
-  const engines = uniqueValues(games, (g) => [ g.frontmatter.engine ]);
-  const platforms = uniqueValues(games, (g) => g.frontmatter.platforms || []);
+  const knownEngines = uniqueValues(games, (g) => [ g.frontmatter.engine ]);
+  const engines = games.some((g) => !g.frontmatter.engine)
+    ? [ ...knownEngines, NO_ENGINE ] : knownEngines;
+  const platforms = Object.keys(PLATFORMS);
   const genres = uniqueValues(games, (g) => g.frontmatter.genres || []);
 
   const visible = games
@@ -74,12 +86,20 @@ const GamesCatalog = ({ data }) => {
       const fm = g.frontmatter;
       if (filters.type === 'original' && fm.translation) return false;
       if (filters.type === 'translation' && !fm.translation) return false;
-      if (filters.engine && fm.engine !== filters.engine) return false;
+      if (filters.engine === NO_ENGINE) {
+        if (fm.engine) return false;
+      } else if (filters.engine && fm.engine !== filters.engine) return false;
       if (filters.platform && !(fm.platforms || []).includes(filters.platform)) return false;
       if (filters.genre && !(fm.genres || []).includes(filters.genre)) return false;
       return matchesQuery(g.haystack, filters.q);
     })
-    .sort(filters.sort === 'year' ? byYear : byTitle);
+    .sort((a, b) => {
+      if (filters.sort === 'year') return byYear(a, b);
+      if (filters.sort === 'random' && randomKeys) {
+        return randomKeys.get(a.fields.slug) - randomKeys.get(b.fields.slug);
+      }
+      return byTitle(a, b);
+    });
 
   const isFiltered = FILTER_KEYS.some((k) => filters[k] !== EMPTY_FILTERS[k]);
 
@@ -137,7 +157,7 @@ const GamesCatalog = ({ data }) => {
             </div>
             {engines.length > 0 && (
               <div className="column is-half-mobile">
-                <Select label="Рушій" value={filters.engine} onChange={update('engine')} options={engines} />
+                <Select label="Рушій" value={filters.engine} onChange={update('engine')} options={engines} format={engineLabel} />
               </div>
             )}
             {platforms.length > 0 && (
@@ -161,6 +181,7 @@ const GamesCatalog = ({ data }) => {
                 <label className="label is-small" htmlFor="filter-sort">Сортування</label>
                 <div className="select is-small is-fullwidth">
                   <select id="filter-sort" value={filters.sort} onChange={(e) => update('sort')(e.target.value)}>
+                    <option value="random">Випадково</option>
                     <option value="title">За назвою</option>
                     <option value="year">Спершу нові</option>
                   </select>

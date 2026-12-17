@@ -7,7 +7,8 @@ const hue = (text) => [ ...text ].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(
 const GameCover = ({ title, cover }) => (
   <figure className="image is-5by4">
     {cover && cover.publicURL ? (
-      <img src={cover.publicURL} alt={title} loading="lazy" />
+      // Bulma stretches the img to fill the ratio box; crop instead of distorting
+      <img src={cover.publicURL} alt={title} loading="lazy" style={{ objectFit: 'cover' }} />
     ) : (
       <div
         className="has-ratio is-flex is-align-items-center is-justify-content-center p-4 has-text-centered has-text-white has-text-weight-bold is-family-secondary is-size-5"
