@@ -9,7 +9,8 @@ cover: ./cover.jpg
 translation:
     original_title: "Die Flucht aus Faded Factory: Cold Blood Cooper's Mission Two"
     original_authors:
-        - "THiLO, Юль Адам Петрі"
+        - "THiLO"
+        - "Юль Адам Петрі"
     translators:
         - "Сергій Стець"
 ---

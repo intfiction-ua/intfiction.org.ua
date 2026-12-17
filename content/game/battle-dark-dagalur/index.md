@@ -9,7 +9,8 @@ cover: ./cover.jpg
 translation:
     original_title: "Die Schlacht um Dark Dagalur: Cold Blood Cooper's Mission One"
     original_authors:
-        - "THiLO, Юль Адам Петрі"
+        - "THiLO"
+        - "Юль Адам Петрі"
     translators:
         - "Сергій Стець"
 ---
