@@ -5,6 +5,7 @@ authors:
     - "HronoStranger"
 platforms:
     - "web"
+engine: QSP
 genres:
     - "детектив"
     - "фентезі"

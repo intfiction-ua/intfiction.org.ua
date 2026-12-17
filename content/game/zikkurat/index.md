@@ -1,6 +1,7 @@
 ---
 title: "Зіккурат Леніна"
-platform: ebook
+platforms:
+    - ebook
 authors:
     - "Костянтин Таро"
 genres:

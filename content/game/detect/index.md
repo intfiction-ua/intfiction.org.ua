@@ -5,7 +5,8 @@ authors:
     - "Костянтин Таро"
 platforms:
     - "web"
-# теги на itch.io: Interactive Fiction
+genres:
+    - "детектив"
 cover: ./cover.jpg
 links:
     - type: play
