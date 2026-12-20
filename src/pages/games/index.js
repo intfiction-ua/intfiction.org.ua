@@ -12,7 +12,12 @@ import {
 import { PLATFORMS } from '../../utils/games-keys';
 
 const NO_ENGINE = 'none';
-const engineLabel = (e) => (e === NO_ENGINE ? 'Невідомо' : e);
+const BOOK_PLATFORMS = [ 'ebook', 'paper' ];
+const lacksEngine = (g) => {
+  const fm = g.frontmatter;
+  return !fm.engine && !(fm.platforms || []).some((p) => BOOK_PLATFORMS.includes(p));
+};
+const engineLabel =(e) => (e === NO_ENGINE ? 'Власний рушій' : e);
 
 const FILTER_KEYS = [ 'q', 'type', 'engine', 'platform', 'genre', 'sort' ];
 const EMPTY_FILTERS = {
@@ -76,7 +81,7 @@ const GamesCatalog = ({ data }) => {
   const update = (key) => (value) => applyFilters({ ...filters, [key]: value });
 
   const knownEngines = uniqueValues(games, (g) => [ g.frontmatter.engine ]);
-  const engines = games.some((g) => !g.frontmatter.engine)
+  const engines = games.some(lacksEngine)
     ? [ ...knownEngines, NO_ENGINE ] : knownEngines;
   const platforms = Object.keys(PLATFORMS);
   const genres = uniqueValues(games, (g) => g.frontmatter.genres || []);
@@ -87,7 +92,7 @@ const GamesCatalog = ({ data }) => {
       if (filters.type === 'original' && fm.translation) return false;
       if (filters.type === 'translation' && !fm.translation) return false;
       if (filters.engine === NO_ENGINE) {
-        if (fm.engine) return false;
+        if (!lacksEngine(g)) return false;
       } else if (filters.engine && fm.engine !== filters.engine) return false;
       if (filters.platform && !(fm.platforms || []).includes(filters.platform)) return false;
       if (filters.genre && !(fm.genres || []).includes(filters.genre)) return false;
