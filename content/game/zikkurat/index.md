@@ -1,5 +1,6 @@
 ---
 title: "Зіккурат Леніна"
+year: 2023
 platforms:
     - ebook
 authors:
