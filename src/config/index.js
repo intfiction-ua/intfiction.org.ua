@@ -30,7 +30,7 @@ const config = {
   siteLocale: 'uk_UA',
   gtagId: 'G-BTT1N2WZZT', // Google Analytics tag
   // Google Apps Script web app that receives /games/submit/ (see scripts/games-form/README.md)
-  gamesFormUrl: '',
+  gamesFormUrl: 'https://script.google.com/macros/s/AKfycbxDb1nwH9iaKTugR6xf_rStBdWjRjKxQjp21rtmj_S6A6dsJDs1dD2ypjPxVqGRzQlo/exec',
 };
 
 module.exports = config;
