@@ -7,7 +7,7 @@ platforms:
     - "web"
 genres:
     - "рольова"
-    - "комедія"
+    - "гумор"
     - "історична"
 cover: ./cover.png
 links:

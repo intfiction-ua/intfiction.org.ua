@@ -8,7 +8,7 @@ platforms:
     - "web"
 genres:
     - "пригоди"
-    - "комедія"
+    - "гумор"
 cover: ./cover.png
 links:
     - type: play

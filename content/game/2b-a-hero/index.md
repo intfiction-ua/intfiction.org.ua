@@ -8,7 +8,7 @@ platforms:
     - "web"
 genres:
     - "симулятор"
-    - "комедія"
+    - "гумор"
 cover: ./cover.jpg
 links:
     - type: play
