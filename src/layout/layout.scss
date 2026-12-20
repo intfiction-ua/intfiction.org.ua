@@ -21,6 +21,10 @@ a:hover {
   color: $link-hover;
 }
 
+.button.is-primary:hover {
+  color: hsl(var(--bulma-button-h), var(--bulma-button-s), var(--bulma-button-color-l));
+}
+
 #intfiction-logo {
   border: 3px solid #FFFFFF;
   border-radius: 20%;

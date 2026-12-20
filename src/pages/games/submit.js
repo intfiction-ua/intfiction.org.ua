@@ -65,6 +65,7 @@ const SubmitGame = () => {
             <Link className="button" to="/games/">До каталогу</Link>
             <button type="button" className="button is-text" onClick={() => setState('idle')}>Подати ще одну заявку</button>
           </div>
+          <br />
         </main>
       </Layout>
     );
