@@ -1,6 +1,3 @@
-/* eslint-env browser */
-/* labels below are bound to their controls with htmlFor */
-/* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useEffect, useMemo, useState } from 'react';
 import { graphql, Link, navigate } from 'gatsby';
 import Layout from '../../layout';

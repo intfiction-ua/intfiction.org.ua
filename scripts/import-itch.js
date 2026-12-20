@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable no-console */
 /**
  * Creates a draft game card from an itch.io page:
  *   npm run import-itch -- https://author.itch.io/game [--translation] [--force]

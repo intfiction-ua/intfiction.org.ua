@@ -165,6 +165,7 @@ const gatsbyPluginFeed = {
   },
 };
 
+/*
 const gatsbyPurgeCSS = {
   resolve: 'gatsby-plugin-purgecss',
   options: {
@@ -178,6 +179,7 @@ const gatsbyPurgeCSS = {
     },
   },
 };
+*/
 
 module.exports = {
   siteMetadata: {

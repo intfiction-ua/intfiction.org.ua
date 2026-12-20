@@ -1,6 +1,3 @@
-/* eslint-env browser */
-/* labels below are bound to their controls with htmlFor */
-/* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'gatsby';
 import Layout from '../../layout';
@@ -50,7 +47,7 @@ const SubmitGame = () => {
       await fetch(config.gamesFormUrl, { method: 'POST', mode: 'no-cors', body });
       setState('sent');
       window.scrollTo(0, 0);
-    } catch (e) {
+    } catch {
       setState('error');
     }
   };
