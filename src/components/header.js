@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'gatsby';
 import config from '../config';
+import ThemeSwitch from './theme-switch';
 
 const Header = () => (
   <nav className="navbar is-primary block">
@@ -12,6 +13,7 @@ const Header = () => (
         {config.siteTitle}
       </Link>
     </div>
+    <ThemeSwitch />
   </nav>
 );
 

@@ -1,0 +1,59 @@
+@charset "utf-8";
+
+// Theme-specific styles. Bulma 1.x provides the light/dark CSS variables;
+// the active theme is set via [data-theme] on <html> (see gatsby-ssr.js).
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  // #990000 is unreadable on a dark background
+  a:hover {
+    color: #ff8a80;
+  }
+
+  code {
+    color: var(--bulma-link-light);
+  }
+
+  // Fixed "dark" utility colors are invisible on a dark background
+  .has-text-dark,
+  .has-text-grey-dark {
+    color: var(--bulma-text-strong) !important;
+  }
+
+  // Bulma's "is-light" variants stay bright in dark mode; use muted dark surfaces instead
+  .button.is-light,
+  .tag.is-light:not(.is-primary),
+  .notification.is-light:not(.is-danger):not(.is-success):not(.is-warning),
+  .has-background-info-light {
+    background-color: var(--bulma-scheme-main-ter);
+    color: var(--bulma-text);
+  }
+
+  .button.is-light:hover {
+    background-color: var(--bulma-scheme-main-bis);
+    color: var(--bulma-text-strong);
+  }
+
+  .notification.is-light a:not(.button) {
+    color: var(--bulma-link);
+  }
+
+  @each $name in (primary, success, warning, danger) {
+    .tag.is-#{$name}.is-light,
+    .notification.is-#{$name}.is-light {
+      background-color: color-mix(in srgb, var(--bulma-#{$name}) 18%, var(--bulma-scheme-main));
+      color: color-mix(in srgb, var(--bulma-#{$name}) 65%, white);
+    }
+  }
+}
+
+.intfiction-garden-year {
+  padding: 0.75em;
+  background-color: var(--bulma-scheme-main-bis);
+}

@@ -49,7 +49,7 @@ const GardenDatesList = ({ activeClassName }) => {
       {
         yearList.map((year) => (
           <>
-            <li key={year} style={{ padding: '0.75em', backgroundColor: '#EEEEEE' }}>
+            <li key={year} className="intfiction-garden-year">
               <b>{year}</b>
             </li>
             <GardenYear dates={years[year]} activeClassName={activeClassName} />
