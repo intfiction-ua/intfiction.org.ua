@@ -29,10 +29,15 @@
   // Bulma's "is-light" variants stay bright in dark mode; use muted dark surfaces instead
   .button.is-light,
   .tag.is-light:not(.is-primary),
-  .notification.is-light:not(.is-danger):not(.is-success):not(.is-warning),
-  .has-background-info-light {
+  .notification.is-light:not(.is-danger):not(.is-success):not(.is-warning) {
     background-color: var(--bulma-scheme-main-ter);
     color: var(--bulma-text);
+  }
+
+  // Bulma's background utilities are !important, so the override must be too
+  .has-background-info-light {
+    background-color: var(--bulma-scheme-main-ter) !important;
+    color: var(--bulma-text) !important;
   }
 
   .button.is-light:hover {
