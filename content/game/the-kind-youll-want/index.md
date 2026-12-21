@@ -8,6 +8,11 @@ platforms:
 genres:
     - "наукова фантастика"
 cover: ./cover.jpg
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-code"
+    - "ai-graphics"
+    - "ai-text"
 links:
     - type: play
       url: "https://konstantin-taro.itch.io/the-kind-youll-want"

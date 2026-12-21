@@ -298,6 +298,11 @@ async function main() {
     warnings.push(`мови на itch.io: ${languages} — української серед них немає`);
   }
 
+  // AI disclosure: tag slugs from itch.io/games/<slug> links, e.g. "ai-assisted", "ai-code"
+  const aiDisclosure = unique(linkHrefs(rows['AI Disclosure'] && rows['AI Disclosure'].html)
+    .map((href) => (href.match(/\/games\/([a-z0-9-]+)$/i) || [])[1])
+    .filter(Boolean));
+
   // links: the itch page itself, store buttons, the "Links" row
   const links = [ { type: platforms.includes('web') ? 'play' : 'itch', url: pageUrl } ];
   const storeBlock = divContent(html, /class="[^"]*app_store_links/) || '';
@@ -359,6 +364,7 @@ async function main() {
   if (allTags.length) lines.push(`# теги на itch.io: ${allTags.join(', ')}`);
   if (status) lines.push(`status: ${status}`);
   if (coverFile) lines.push(`cover: ./${coverFile}`);
+  lines.push(...yamlList('ai_disclosure', aiDisclosure));
   lines.push('links:');
   links.forEach((l) => lines.push(`    - type: ${l.type}`, `      url: ${q(l.url)}`));
   lines.push('---', '', description || 'TODO: опис твору', '');

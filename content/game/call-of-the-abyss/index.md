@@ -9,6 +9,11 @@ genres:
     - хорор
     - детектив
 cover: ./cover.jpg
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-code"
+    - "ai-graphics"
+    - "ai-text"
 links:
     - type: play
       url: "https://konstantin-taro.itch.io/call-of-the-abyss"

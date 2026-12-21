@@ -14,6 +14,9 @@ genres:
     - "психологічний хорор"
     - "наукова фантастика"
 cover: ./cover.jpg
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-graphics"
 links:
     - type: play
       url: "https://konstantin-taro.itch.io/icecocoon"

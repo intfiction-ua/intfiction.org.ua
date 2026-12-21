@@ -15,6 +15,9 @@ genres:
     - детектив
     - пригоди
     - містика
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-code"
 links:
     - type: play
       url: "https://technix.itch.io/shadow-over-rivercross"

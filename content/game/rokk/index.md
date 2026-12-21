@@ -8,6 +8,11 @@ platforms:
 genres:
     - "пригоди"
 cover: ./cover.png
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-code"
+    - "ai-graphics"
+    - "ai-text"
 links:
     - type: play
       url: "https://konstantin-taro.itch.io/rokk"

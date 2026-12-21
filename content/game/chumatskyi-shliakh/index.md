@@ -10,6 +10,11 @@ genres:
     - "гумор"
     - "історична"
 cover: ./cover.png
+ai_disclosure:
+    - "ai-assisted"
+    - "ai-code"
+    - "ai-graphics"
+    - "ai-text"
 links:
     - type: play
       url: "https://strrrannik.itch.io/chumatskyi-shliakh"
