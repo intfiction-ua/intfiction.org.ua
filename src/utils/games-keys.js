@@ -37,6 +37,13 @@ const LINK_TYPES = {
   article: 'Стаття',
 };
 
+const AI_DISCLOSURE = {
+  'ai-code': 'Код',
+  'ai-graphics': 'Графіка',
+  'ai-text': 'Текст',
+  'ai-audio': 'Звук',
+};
+
 module.exports = {
-  PLATFORMS, STATUSES, PRIMARY_LINKS, LINK_TYPES,
+  PLATFORMS, STATUSES, PRIMARY_LINKS, LINK_TYPES, AI_DISCLOSURE
 };

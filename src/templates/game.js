@@ -7,6 +7,7 @@ import config from '../config';
 import {
   PRIMARY_LINKS, joinNames, linkLabel, platformLabel, statusLabel,
 } from '../utils/games';
+import { AI_DISCLOSURE } from '../utils/games-keys';
 
 // "Characteristics" table next to the cover: one labelled row per known field
 const GameFacts = ({ frontmatter: fm }) => {
@@ -18,6 +19,7 @@ const GameFacts = ({ frontmatter: fm }) => {
     [ 'Платформи', (fm.platforms || []).map(platformLabel).join(', ') ],
     [ 'Жанри', joinNames(fm.genres) ],
     [ 'Статус', fm.status && fm.status !== 'complete' && statusLabel(fm.status) ],
+    [ 'Використання ШІ', (fm.ai_disclosure || []).filter((k) => AI_DISCLOSURE[k]).map((k) => AI_DISCLOSURE[k]).join(', ') ],
   ].filter(([ , value ]) => value);
   if (rows.length === 0) return null;
   return (
@@ -159,6 +161,7 @@ export const pageQuery = graphql`
         platforms
         genres
         status
+        ai_disclosure
         cover { publicURL }
         links { type url label }
         translation {

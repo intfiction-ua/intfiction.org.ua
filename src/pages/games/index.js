@@ -6,7 +6,7 @@ import GameCard from '../../components/game-card';
 import {
   matchesQuery, platformLabel, searchText,
 } from '../../utils/games';
-import { PLATFORMS } from '../../utils/games-keys';
+import { PLATFORMS, AI_DISCLOSURE } from '../../utils/games-keys';
 
 const NO_ENGINE = 'none';
 const BOOK_PLATFORMS = [ 'ebook', 'paper' ];
@@ -16,9 +16,12 @@ const lacksEngine = (g) => {
 };
 const engineLabel =(e) => (e === NO_ENGINE ? 'Власний рушій' : e);
 
-const FILTER_KEYS = [ 'q', 'type', 'engine', 'platform', 'genre', 'sort' ];
+const NO_AI = 'none';
+const aiLabel = (v) => (v === NO_AI ? 'Не вказано' : AI_DISCLOSURE[v]);
+
+const FILTER_KEYS = [ 'q', 'type', 'engine', 'platform', 'genre', 'ai', 'sort' ];
 const EMPTY_FILTERS = {
-  q: '', type: '', engine: '', platform: '', genre: '', sort: 'random',
+  q: '', type: '', engine: '', platform: '', genre: '', ai: '', sort: 'random',
 };
 
 const uniqueValues = (games, pick) => [ ...new Set(games.flatMap(pick).filter(Boolean)) ]
@@ -82,6 +85,7 @@ const GamesCatalog = ({ data }) => {
     ? [ ...knownEngines, NO_ENGINE ] : knownEngines;
   const platforms = Object.keys(PLATFORMS);
   const genres = uniqueValues(games, (g) => g.frontmatter.genres || []);
+  const aiOptions = [ ...Object.keys(AI_DISCLOSURE), NO_AI ];
 
   const visible = games
     .filter((g) => {
@@ -93,6 +97,10 @@ const GamesCatalog = ({ data }) => {
       } else if (filters.engine && fm.engine !== filters.engine) return false;
       if (filters.platform && !(fm.platforms || []).includes(filters.platform)) return false;
       if (filters.genre && !(fm.genres || []).includes(filters.genre)) return false;
+      const ai = fm.ai_disclosure || [];
+      if (filters.ai === NO_AI) {
+        if (ai.length) return false;
+      } else if (filters.ai && !ai.includes(filters.ai)) return false;
       return matchesQuery(g.haystack, filters.q);
     })
     .sort((a, b) => {
@@ -179,6 +187,9 @@ const GamesCatalog = ({ data }) => {
               </div>
             )}
             <div className="column is-half-mobile">
+              <Select label="ШІ" value={filters.ai} onChange={update('ai')} options={aiOptions} format={aiLabel} />
+            </div>
+            <div className="column is-half-mobile">
               <div className="field">
                 <label className="label is-small" htmlFor="filter-sort">Сортування</label>
                 <div className="select is-small is-fullwidth">
@@ -244,6 +255,7 @@ export const pageQuery = graphql`
           engine
           platforms
           genres
+          ai_disclosure
           status
           cover { publicURL }
           translation {
