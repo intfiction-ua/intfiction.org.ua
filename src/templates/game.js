@@ -12,6 +12,7 @@ import { AI_DISCLOSURE } from '../utils/games-keys';
 // "Characteristics" table next to the cover: one labelled row per known field
 const GameFacts = ({ frontmatter: fm }) => {
   const tr = fm.translation;
+  const noAi = (fm.ai_disclosure || []).includes('no-ai');
   const rows = [
     [ 'Оригінал', tr && tr.original_title && `«${tr.original_title}»` ],
     [ 'Рік', fm.year ],
@@ -19,7 +20,9 @@ const GameFacts = ({ frontmatter: fm }) => {
     [ 'Платформи', (fm.platforms || []).map(platformLabel).join(', ') ],
     [ 'Жанри', joinNames(fm.genres) ],
     [ 'Статус', fm.status && fm.status !== 'complete' && statusLabel(fm.status) ],
-    [ 'Використання ШІ', (fm.ai_disclosure || []).filter((k) => AI_DISCLOSURE[k]).map((k) => AI_DISCLOSURE[k]).join(', ') ],
+    noAi
+      ? [ 'Без ШІ', ' ' ]
+      : [ 'Використання ШІ', (fm.ai_disclosure || []).filter((k) => AI_DISCLOSURE[k]).map((k) => AI_DISCLOSURE[k]).join(', ') ],
   ].filter(([ , value ]) => value);
   if (rows.length === 0) return null;
   return (
