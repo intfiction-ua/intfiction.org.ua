@@ -9,6 +9,8 @@ platforms:
 genres:
     - "хорор"
 cover: ./cover.png
+ai_disclosure:
+    - "no-ai"
 links:
     - type: play
       url: "https://kurenivka-interactive.itch.io/okuljary"

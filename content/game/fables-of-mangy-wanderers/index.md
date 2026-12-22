@@ -10,6 +10,8 @@ genres:
     - "пригоди"
     - "гумор"
 cover: ./cover.png
+ai_disclosure:
+    - "no-ai"
 links:
     - type: play
       url: "https://hronostranger.itch.io/fables-of-mangy-wanderers"

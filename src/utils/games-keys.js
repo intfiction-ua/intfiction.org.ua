@@ -38,6 +38,7 @@ const LINK_TYPES = {
 };
 
 const AI_DISCLOSURE = {
+  'no-ai': 'Без ШІ',
   'ai-code': 'Код',
   'ai-graphics': 'Графіка',
   'ai-text': 'Текст',

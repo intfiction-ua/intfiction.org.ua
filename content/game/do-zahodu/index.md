@@ -13,6 +13,8 @@ cover: ./do-zahodu.png
 genres:
     - "наукова фантастика"
     - кіберпанк
+ai_disclosure:
+    - "no-ai"
 links:
     - type: itch
       url: "https://hronostranger.itch.io/before-the-sunset"

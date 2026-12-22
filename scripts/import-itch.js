@@ -299,9 +299,14 @@ async function main() {
   }
 
   // AI disclosure: tag slugs from itch.io/games/<slug> links, e.g. "ai-assisted", "ai-code"
-  const aiDisclosure = unique(linkHrefs(rows['AI Disclosure'] && rows['AI Disclosure'].html)
-    .map((href) => (href.match(/\/games\/([a-z0-9-]+)$/i) || [])[1])
-    .filter(Boolean));
+  // (the free-text statement is dropped), plus the separate "No AI" tag
+  const aiCell = rows['AI Disclosure']
+    ? rows['AI Disclosure'].html.replace(/<div class="ai_disclosure_statement">[\s\S]*?<\/div>/i, '')
+    : '';
+  const aiDisclosure = unique([
+    ...[ ...aiCell.matchAll(/href="[^"]*\/games\/([a-z0-9-]+)"/gi) ].map((m) => m[1]),
+    ...(/href="[^"]*\/games\/(?:[a-z0-9-]+\/)*tag-no-ai(?:[?"#])/i.test(html) ? [ 'no-ai' ] : []),
+  ]);
 
   // links: the itch page itself, store buttons, the "Links" row
   const links = [ { type: platforms.includes('web') ? 'play' : 'itch', url: pageUrl } ];

@@ -9,6 +9,8 @@ platforms:
 genres:
     - "сьогодення"
 cover: ./cover.jpg
+ai_disclosure:
+    - "no-ai"
 links:
     - type: play
       url: "https://konstantin-taro.itch.io/koma2"

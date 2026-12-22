@@ -11,7 +11,8 @@
     "clean": "gatsby clean",
     "lint": "eslint .",
     "import-itch": "node scripts/import-itch.js",
-    "add-ai-disclosure": "node scripts/add-ai-disclosure.js"
+    "add-ai-disclosure": "node scripts/add-ai-disclosure.js",
+    "add-no-ai-tag": "node scripts/add-no-ai-tag.js"
   },
   "dependencies": {
     "bulma": "1.0.4",

@@ -12,6 +12,8 @@ translation:
     original_url: "https://xrafstar.monster/games/twine/wtwla/"
     translators:
         - "Сергій “techniX” Можайський"
+ai_disclosure:
+    - "no-ai"
 links:
     - type: play
       url: "https://technix.itch.io/wtwla"
