@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Changelog for UrqW | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 id="changelog-for-urqw" tabindex="-1">Changelog for UrqW</h1>
+<p>(Changes to the game catalog is not recorded in this document.)</p>
+<h2 id="version-2.0-(in-development)" tabindex="-1">Version 2.0 (in development)</h2>
+<ul>
+<li>URQL interpreter:
+<ul>
+<li>Added: UTF-8 encoding support for games and plugins.</li>
+<li>Added: Ability to add a drop-down menu with a list of actions to links in the text and hide individual menu items depending on the values ??of special variables with the <code>hide_</code> prefix.</li>
+<li>Added: New data types: boolean, array, and object (only without special compatibility modes).</li>
+<li>Added: Strict equality <code>===</code> and inequality <code>!==</code> operators (only without special compatibility modes).</li>
+<li>Added: Support for built-in functions with any number of arguments (only without special compatibility modes).</li>
+<li>Added: Ability to execute JavaScript code from URQL code and retrieve its result (only without special compatibility modes).</li>
+<li>Added: Compound assignment operators, such as <code>+=</code>, <code>-=</code>, <code>*=</code> and <code>/=</code>.</li>
+<li>Added: The clst operator to clear the screen of text.</li>
+<li>Added: The clsl operator to clear links from the text.</li>
+<li>Added: The varkill operator to delete a specific variable or all variables.</li>
+<li>Added: Exponentiation operator <code>^</code> (right-associative).</li>
+<li>Added: Negation operator <code>!</code> as a full synonym for <code>not</code> (only without special compatibility modes).</li>
+<li>Added: Support for nested conditional statements.</li>
+<li>Added: The backslash character in string literals escapes quotes and itself (only without special compatibility modes).</li>
+<li>Added: System variables:
+<ul>
+<li>hide_use - hide or show all usage options for all inventory items.</li>
+<li>image_caption - set or get the visible caption for an image.</li>
+<li>instr_leave_spc - set or get the space handling mode for the instr operator.</li>
+<li>last_btn_caption - get the name of the last activated choice button or link in the text.</li>
+<li>location - get the name of the current location, regardless of the method of transition to this location (only for compatibility mode with AkURQ).</li>
+<li>quest_path - always has a value of an empty string (only for compatibility mode with AkURQ).</li>
+<li>time - get the current time (only for compatibility modes with RipURQ, URQ_DOS, AkURQ, and UrqW 1.x).</li>
+<li>urq_inv - get the number of items in the inventory.</li>
+<li>urq_type - always has a value 1 (only for compatibility mode with AkURQ).</li>
+<li>urqw_game_ifid - get the game’s IFID (or an empty string if it lacks one).</li>
+<li>urqw_game_lang - set or get the game content language.</li>
+<li>urqw_title - set or get the UrqW page title.</li>
+<li>urqw_version - get the UrqW version.</li>
+</ul>
+</li>
+<li>Added: Ability to set arbitrary names for inventory items, for inventory item usage options, and for drop-down menu items of links in text instead of names based on variable and labels names (special variables with the <code>display_</code> prefix are used).</li>
+<li>Added: Support for custom alternative text descriptions for images added using either the image system variable or the image operator.</li>
+<li>Added: Ignore whitespace characters at the beginning of any lines.</li>
+<li>Added: Automatic normalization of internal file paths: reverse soliduses (backslashes are replaced with soliduses (slashes), and all soliduses at the beginning of the path are removed.</li>
+<li>Added: more reliable loading of interpreted game files in Windows-1251 encoding in case of large data volumes.</li>
+<li>Added: Compatibility modes with AkURQ and UrqW 1.x.</li>
+<li>Added: Automatic HTML escaping (enabled by default in compatibility modes with RipURQ and URQ_DOS).</li>
+<li>Changed: Variable names are now expected to consist of Latin letters, digits, underscores, and non-ASCII characters; however, the first character must not be a digit or underscore (only without special compatibility modes).</li>
+<li>Changed: The clsb operator now only removes buttons, but does not clear text from links.</li>
+<li>Changed: If a value is written to a variable of the number type using the input operator, and the string entered by the user looks like a number, then an implicit type conversion now occurs; the data is stored in the variable as a number, not as a string.</li>
+<li>Changed: When comparing two strings, the <code>=</code> and <code>==</code> operators now perform a case-sensitive comparison (only without special compatibility modes and for compatibility mode with AkURQ).</li>
+<li>Changed: When comparing a string with a number, the <code>=</code> and <code>==</code> operators now compare the length of the string to the number (only for compatibility mode with URQ_DOS).</li>
+<li>Changed: Any non-zero number and non-empty string in a boolean context (e.g., in the condition of the <code>if</code> operator) is now interpreted as true. In compatibility mode with UrqW 1.x, the previous behavior is retained: positive numbers are interpreted as true, and zero and negative numbers are interpreted as false.</li>
+<li>Changed: The values of the system variables <code>hide_*</code> and <code>instr_leave_spc</code> are now implicitly converted to a boolean value during evaluation, according to URQL standard coercion rules.</li>
+<li>Changed: Initializing a variable using the <code>instr</code> operator without assigning a value now results in the variable being initialized with a value of an empty string rather than being ignored.</li>
+<li>Changed: When assigning a string value to a variable using the instr operator, leading and trailing whitespace characters in the value string are now removed. You can restore the previous behavior of preserving spaces using the instr_leave_spc system variable.</li>
+<li>Fixed: Incorrect handling of unary operators <code>-</code> and <code>+</code> to the left of variables and parentheses.</li>
+<li>Fixed: If an inventory item has an underscore character in its name (e.g., <code>inventory_item</code>), it has a use label without specifying an action (e.g., <code>use_inventory_item</code>), and the hide action variable is equal to <code>true</code> in a boolean context (e.g., <code>hide_use_inventory_item = 1</code>), then clicking on the item’s link in the inventory panel will still trigger the action.</li>
+<li>Fixed: If there is a space before the equal sign when assigning a value to the image or the music system variables, the construct is mistakenly interpreted as executing the operators of the same name with an incorrect file path.</li>
+<li>Fixed: The not operator immediately after the left parenthesis is processed incorrectly.</li>
+<li>Fixed: The interpreter hangs when the program reached the end of the instruction set without encountering termination operators (now, reaching the end of the instruction set is treated as an implicit end statement).</li>
+<li>Fixed: Incorrect processing of the tokens_delim variable.</li>
+<li>Fixed: Incorrect processing of the goto operator in compatibility mode with URQ_DOS.</li>
+</ul>
+</li>
+<li>Game player:
+<ul>
+<li>Added: Customizable internationalization support and interface translations into English, Armenian, Belarusian, Esperanto, Interslavic (Latin), Russian, Spanish, and Ukrainian.</li>
+<li>Added: Differentiated language markup corresponding to the interface language and the game content language.</li>
+<li>Added: Game encoding configuration when opening from the main page.</li>
+<li>Added: Ability to rename and clear save slots via the additional actions menu, as well as download and upload saves as files.</li>
+<li>Added: Customizable game loading with automatic progress saving between sessions.</li>
+<li>Added: Customizable warning about possible errors when loading a save for a different version of the game.</li>
+<li>Added: Date field in the game catalog.</li>
+<li>Added: Ability to filter games in the catalog by language and title, and sort by date and alphabetically.</li>
+<li>Added: Menu with additional information and settings in the toolbar.</li>
+<li>Added: RSS feed for new games in the catalog.</li>
+<li>Added: Games added to the catalog have separate URLs for identification and indexing by search engines.</li>
+<li>Added: Tag with canonical URL (separate URLs for the main page with a game catalog and for each game launched by identifier).</li>
+<li>Added: Sitemap for search engines.</li>
+<li>Added: Ability to set a game to load on any opening of index.html or index-dev.html.</li>
+<li>Added: Ability to specify a link to an external game package in the catalog; this package will be downloaded and launched.</li>
+<li>Added: Ability to set player settings using GET parameters:
+<ul>
+<li>Identifier of a game to launch - id (value: identifier).</li>
+<li>Interface language - lang (value: localization code).</li>
+<li>URQ mode - mode (value: “urqw”, “urqw1”, “ripurq”, “dosurq” or “akurq”).</li>
+<li>Game encoding - encoding (value: “UTF-8” or “CP1251”).</li>
+<li>URL for game opening - url (value: URL string).</li>
+<li>Display of the game debugging section in the menu - debug with value “1”.</li>
+</ul>
+</li>
+<li>Added: Support for the manifest.json file in the game package, which is used to define player parameters and game metadata, as well as initial values for some system variables.</li>
+<li>Added: Support for the iFiction record from the Treaty of Babel in the game package, which is used to store extended game metadata in a unified format.</li>
+<li>Added: Automatic focusing of controls when working with dialog boxes (menu, save and load game).</li>
+<li>Added: Volume level setting for game sounds.</li>
+<li>Added: Assigning an empty string value to the music variable stops the audio file from playing in a loop.</li>
+<li>Added: The music and game sounds that are playing are remembered when the game is saved, and they resume from the same point when loading from the save.</li>
+<li>Added: Customizable automatic focusing the first control on the game screen, as well as inscription about waiting for pressing any key and game over notification.</li>
+<li>Added: Ability to configure a request to confirm page closure.</li>
+<li>Added: Disabled hotkeys for activating choice buttons, quick actions, and cluster navigation through interface areas (see help in menu).</li>
+<li>Added: Numbering of choice buttons when hotkeys are enabled.</li>
+<li>Added: Ability to collapse and expand sections on the main page.</li>
+<li>Added: Display detailed information about UrqW on the main page.</li>
+<li>Added: Display of UrqW version in the player interface.</li>
+<li>Added: Display information about unsupported game format and the process of unpacking the uploaded game.</li>
+<li>Added: Titles for save and load game dialog boxes.</li>
+<li>Added: Support for opening games in .qs1, .qs2 and .qsz formats.</li>
+<li>Changed: Packed game files for the catalog must now have the .qsz extension.</li>
+<li>Changed: The game database structure for the catalog in the games.json file.</li>
+<li>Changed: Names of inventory items generated from names of variables are now displayed with capital letters and without spaces at the ends.</li>
+<li>Changed: Inventory item usage options are now displayed when the item receives system focus, not just when the mouse is hovering over it.</li>
+<li>Changed: Names of inventory item usage options generated from names of use labels are now displayed with spaces instead of underscores and without spaces at the ends.</li>
+<li>Changed: When the game over through the quit operator, links and buttons are now deleted instead of just stopping response to user actions.</li>
+<li>Changed: When launching a game by identifier, preference is now given to the game identifier from the id get parameter (support for launching a game by fragment identifier (hash) is retained, but only if the id GET parameter is absent).</li>
+<li>Changed: When loading a game from an archive, files named style.css and script.js are now read and loaded as plugins (as documented), rather than all .css and .js files (as was actually the case).</li>
+<li>Changed: When launching a game by identifier from a folder, the player now searches for the urqw/main.qst file and, if not found, then main.qst, instead of the quest.qst file. The directory where main.qst is located is considered the game directory.</li>
+<li>Changed: When launching a game by identifier from a folder, the manifest.json and iFiction record files, as well as plugin files (style.css and script.js) are now loaded and processed first, and only then is the main.qst game file loaded.</li>
+<li>Changed: A new sound played using the play operator now stops the previous one (the original behavior of RipURQ, URQ_DOS (WCL), and AkURQ), rather than playing in parallel.</li>
+<li>Changed: Game sounds initiated via the play operator at zero volume now begin playing at zero volume instead of being ignored.</li>
+<li>Changed: UI areas for text and choice buttons are now only redrawn when the content being displayed changes, rather than every time the game state changes.</li>
+<li>Changed: Now, keypress tracking by key code instead of character code.</li>
+<li>Changed: Layout optimization, including for HTML validity and search engine optimization.</li>
+<li>Changed: Minor adjustment to informative window indentation.</li>
+<li>Fixed: Links disappear from the text when loading a saved game.</li>
+<li>Fixed: Text output containing line breaks is always displayed as a block element.</li>
+<li>Fixed: Paragraphs containing text output with block elements do not have left padding.</li>
+<li>Fixed: Music and game sounds do not stop playing when restarting or loading from a save.</li>
+<li>Fixed: When the music operator is executed again with the same audio file, the file is not played again.</li>
+<li>Removed: Separate UrqW cursor for choosing and activating buttons (caused issues with simultaneous activation of two controls and was replaced with cluster navigation based on standard system focus).</li>
+<li>Accessibility improvements:
+<ul>
+<li>Added: Text labels for controls of the toolbar.</li>
+<li>Added: Text label for inventory button in XS-sized interface.</li>
+<li>Added: Text prefix to visually highlighted autosave slot</li>
+<li>Added: Customizable announcement description updates using assistive technology.</li>
+<li>Added: Customizable announcement choice button updates using assistive technology.</li>
+<li>Added: Customizable announcement description using assistive technology when pressing a hotkey (see help in menu).</li>
+<li>Added: Customizable announcement description using assistive technology when shaking device.</li>
+<li>Added: Customizable images focusability using the keyboard.</li>
+<li>Added: Inventory panel links that do not perform any actions have the aria-disabled attribute, which indicates that there is no associated action but does not suppress the element focusability.</li>
+<li>Added: Designation for assistive technologies whether an inventory item has a drop-down menu.</li>
+<li>Changed: Each link in the drop-down menu of an inventory item now has the role of a menu item.</li>
+<li>Changed: Text labels for player graphic icons.</li>
+<li>Fixed: Links in game text are not focusable with keyboard, and do not have link role.</li>
+<li>Fixed: Incorrect paragraph representation in game text for screen readers.</li>
+<li>Fixed: The inventory button in XS-sized interface does not change its semantic state (collapsed/expanded) after the first activation.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Documentation:
+<ul>
+<li>Added: Preparation of new documentation in Russian and English has begun.</li>
+<li>Added: The guide for contributors (see the <a href="http://CONTRIBUTING.html">CONTRIBUTING.md</a> file in the repository).</li>
+<li>Changed: Updating the main Russian-language documentation.</li>
+</ul>
+</li>
+<li>Development and maintenance infrastructure:
+<ul>
+<li>Added: Automate the build and deployment of UrqW with a game catalog via GitHub Actions on GitHub Pages when changes are made to master branch.</li>
+<li>Added: build-urqw script to building the production version of the engine.</li>
+<li>Added: check-locale script to check completeness of localization.</li>
+<li>Added: valid-json script to validate the games.json file.</li>
+<li>Added: pack-games script to package games from the games directory for the catalog.</li>
+<li>Added: gen-rss script to generate RSS feed for new games in the catalog.</li>
+<li>Added: gen-license-report script to generate report on third-party component licenses.</li>
+<li>Added: gen-docs script to generate documentation in HTML format.</li>
+<li>Added: gen-sitemap script to generate a sitemap for search engines.</li>
+<li>Added: pack-release script to package a release build of UrqW.</li>
+<li>Added: <code>npm run build</code> command to build UrqW for production environments with the games catalog.</li>
+<li>Added: <code>npm run release</code> command to build UrqW for release without the games catalog.</li>
+<li>Added: Expanded test coverage for the game player functionality and programming language constructs.</li>
+<li>Changed: For compatibility with older URQL dialects, the interpreter uses the legacy expression evaluator (shunting yard + reverse Polish notation). The default mode uses a new evaluator based on recursive descent.</li>
+<li>Changed: For production builds of the engine, all separately included .css style files and .js script files are now minified and combined into single bundles, the index.html file is also minified. Development is carried out in separate .css and .js files, as well as in the index-dev.html file.</li>
+<li>Changed: All games in the catalog are now added as external game packages from separate repositories and repackaged with manifest.json and iFiction record files.</li>
+<li>Changed: The directory for internal game packages is now called “games” instead of “quests”.</li>
+<li>Changed: Tests to ensure the engine is working correctly have been moved to the games/tests directory.</li>
+</ul>
+</li>
+</ul>
+<h2 id="version-1.0-(from-2017-01-20)" tabindex="-1">Version 1.0 (from 2017-01-20)</h2>
+<ul>
+<li>The first stable release.</li>
+</ul>
+<h2 id="2015-10-12" tabindex="-1">2015-10-12</h2>
+<ul>
+<li>The first publicly presented working version.</li>
+</ul>
+<h2 id="2015-09-21" tabindex="-1">2015-09-21</h2>
+<ul>
+<li>Start of development (first commit).</li>
+</ul>
+
+        </div>
+    </body>
+</html>
