@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Руководство по разработке игр на UrqW | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h1 id="%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-%D0%B8%D0%B3%D1%80-%D0%BD%D0%B0-urqw" tabindex="-1">Руководство по разработке игр на UrqW</h1>
+<p><em>(Этот материал является частью <a href="index.html">документации UrqW версии 2.0</a>. Существуют <a href="../index.html">варианты документации на других языках</a>, которые могут быть более полными и более новыми.)</em></p>
+<p><strong>Внимание! Этот материал находится в процессе разработки.</strong></p>
+<nav class="toc">
+<ul><li><a href="#%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D0%B5-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B">Обучающие материалы</a></li><li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BF%D0%BE-urql">Справочник по URQL</a><ul><li><a href="#%D1%82%D0%B8%D0%BF%D1%8B-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Типы данных</a></li><li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5">Переменные</a></li><li><a href="#%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Операторы</a></li><li><a href="#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Условные операторы</a></li><li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%B2%D1%8B%D1%85-%D1%81%D0%BB%D0%BE%D0%B2">Справочник ключевых слов</a></li><li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D1%85-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85">Справочник системных переменных</a></li><li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D1%85-%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9">Справочник системных конструкций</a></li><li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9">Справочник функций</a></li></ul></li><li><a href="#%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B0-%D0%B8-%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F">Авторские права и лицензия</a></li></ul>
+</nav>
+<h2 id="%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D0%B5-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B" tabindex="-1">Обучающие материалы</h2>
+<h2 id="%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BF%D0%BE-urql" tabindex="-1">Справочник по URQL</h2>
+<h3 id="%D1%82%D0%B8%D0%BF%D1%8B-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85" tabindex="-1">Типы данных</h3>
+<h3 id="%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5" tabindex="-1">Переменные</h3>
+<h3 id="%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B" tabindex="-1">Операторы</h3>
+<h3 id="%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B" tabindex="-1">Условные операторы</h3>
+<h3 id="%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%B2%D1%8B%D1%85-%D1%81%D0%BB%D0%BE%D0%B2" tabindex="-1">Справочник ключевых слов</h3>
+<h3 id="%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D1%85-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85" tabindex="-1">Справочник системных переменных</h3>
+<h3 id="%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D1%85-%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B9" tabindex="-1">Справочник системных конструкций</h3>
+<h3 id="%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9" tabindex="-1">Справочник функций</h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#abs">Abs</a></td>
+<td>Вычисляет абсолютное значение числа.</td>
+</tr>
+<tr>
+<td><a href="#arrayadd">ArrayAdd</a></td>
+<td>Добавляет элемент или элементы в массив.</td>
+</tr>
+<tr>
+<td><a href="#arraycopy">ArrayCopy</a></td>
+<td>Создаёт полностью независимую копию массива.</td>
+</tr>
+<tr>
+<td><a href="#arraycreate">ArrayCreate</a></td>
+<td>Создаёт массив указанной длины или на основе JSON.</td>
+</tr>
+<tr>
+<td><a href="#arraydel">ArrayDel</a></td>
+<td>Удаляет элемент или элементы из массива.</td>
+</tr>
+<tr>
+<td><a href="#arrayget">ArrayGet</a></td>
+<td>Возвращает элемент из массива.</td>
+</tr>
+<tr>
+<td><a href="#arraylen">ArrayLen</a></td>
+<td>Возвращает количество элементов в массиве.</td>
+</tr>
+<tr>
+<td><a href="#arrayset">ArraySet</a></td>
+<td>Устанавливает значение элемента в массиве.</td>
+</tr>
+<tr>
+<td><a href="#arrayshuffle">ArrayShuffle</a></td>
+<td>Перемешивает массив с помощью алгоритма Фишера-Йейтса.</td>
+</tr>
+<tr>
+<td><a href="#boolean">Boolean</a></td>
+<td>Возвращает логическое представление значения.</td>
+</tr>
+<tr>
+<td><a href="#ceil">Ceil</a></td>
+<td>Возвращает число, округлённое до ближайшего целого числа в большую сторону.</td>
+</tr>
+<tr>
+<td><a href="#date">Date</a></td>
+<td>Возвращает метку времени текущего или указанного времени.</td>
+</tr>
+<tr>
+<td><a href="#dateobject">DateObject</a></td>
+<td>Возвращает объект, содержащий информацию о дате.</td>
+</tr>
+<tr>
+<td><a href="#exp">Exp</a></td>
+<td>Вычисляет e в степени числа.</td>
+</tr>
+<tr>
+<td><a href="#filecontent">FileContent</a></td>
+<td>Возвращает текстовое содержимое файла из игрового пакета.</td>
+</tr>
+<tr>
+<td><a href="#fileexists">FileExists</a></td>
+<td>Проверяет, существует ли файл в игровом пакете.</td>
+</tr>
+<tr>
+<td><a href="#fileurl">FileURL</a></td>
+<td>Возвращает относительный URL-адрес файла из игрового пакета.</td>
+</tr>
+<tr>
+<td><a href="#floor">Floor</a></td>
+<td>Возвращает число, округлённое до ближайшего целого числа в меньшую сторону.</td>
+</tr>
+<tr>
+<td><a href="#functioncall">FunctionCall</a></td>
+<td>Вызывает функцию с аргументами.</td>
+</tr>
+<tr>
+<td><a href="#functionexists">FunctionExists</a></td>
+<td>Проверяет, существует ли функция (определена ли она).</td>
+</tr>
+<tr>
+<td><a href="#int">Int</a></td>
+<td>Возвращает целую часть числа, удаляя все цифры дробной части.</td>
+</tr>
+<tr>
+<td><a href="#isarray">IsArray</a></td>
+<td>Проверяет, имеет ли значение ссылочный тип array.</td>
+</tr>
+<tr>
+<td><a href="#isboolean">IsBoolean</a></td>
+<td>Проверяет, имеет ли значение примитивный тип boolean.</td>
+</tr>
+<tr>
+<td><a href="#isfinite">IsFinite</a></td>
+<td>Проверяет, является ли значение конечным числом.</td>
+</tr>
+<tr>
+<td><a href="#isinteger">IsInteger</a></td>
+<td>Проверяет, является ли значение целым числом.</td>
+</tr>
+<tr>
+<td><a href="#isnan">IsNaN</a></td>
+<td>Проверяет, является ли значение NaN.</td>
+</tr>
+<tr>
+<td><a href="#isnumber">IsNumber</a></td>
+<td>Проверяет, имеет ли значение примитивный тип number.</td>
+</tr>
+<tr>
+<td><a href="#isobject">IsObject</a></td>
+<td>Проверяет, имеет ли значение ссылочный тип object.</td>
+</tr>
+<tr>
+<td><a href="#isstring">IsString</a></td>
+<td>Проверяет, имеет ли значение примитивный тип string.</td>
+</tr>
+<tr>
+<td><a href="#javascript">JavaScript</a></td>
+<td>Выполняет код JavaScript.</td>
+</tr>
+<tr>
+<td><a href="#log">Log</a></td>
+<td>Вычисляет натуральный логарифм числа.</td>
+</tr>
+<tr>
+<td><a href="#log10">Log10</a></td>
+<td>Вычисляет десятичный логарифм числа.</td>
+</tr>
+<tr>
+<td><a href="#log2">Log2</a></td>
+<td>Вычисляет двоичный логарифм числа.</td>
+</tr>
+<tr>
+<td><a href="#max">Max</a></td>
+<td>Возвращает наибольшее из переданных чисел.</td>
+</tr>
+<tr>
+<td><a href="#min">Min</a></td>
+<td>Возвращает наименьшее из переданных чисел.</td>
+</tr>
+<tr>
+<td><a href="#number">Number</a></td>
+<td>Возвращает числовое представление значения.</td>
+</tr>
+<tr>
+<td><a href="#objectcopy">ObjectCopy</a></td>
+<td>Создаёт полностью независимую копию объекта.</td>
+</tr>
+<tr>
+<td><a href="#objectcreate">ObjectCreate</a></td>
+<td>Создаёт объект: либо пустой, либо на основе JSON.</td>
+</tr>
+<tr>
+<td><a href="#objectdel">ObjectDel</a></td>
+<td>Удаляет свойство (пару ключ-значение) из объекта.</td>
+</tr>
+<tr>
+<td><a href="#objectentries">ObjectEntries</a></td>
+<td>Возвращает массив свойств объекта (пар ключ-значение).</td>
+</tr>
+<tr>
+<td><a href="#objectget">ObjectGet</a></td>
+<td>Возвращает значение свойства (ключа) из объекта.</td>
+</tr>
+<tr>
+<td><a href="#objectkeys">ObjectKeys</a></td>
+<td>Возвращает массив имён свойств объекта (ключей).</td>
+</tr>
+<tr>
+<td><a href="#objectset">ObjectSet</a></td>
+<td>Устанавливает значение свойства (ключа) в объекте.</td>
+</tr>
+<tr>
+<td><a href="#objectvalues">ObjectValues</a></td>
+<td>Возвращает массив значений свойств объекта.</td>
+</tr>
+<tr>
+<td><a href="#pow">Pow</a></td>
+<td>Вычисляет число в степени.</td>
+</tr>
+<tr>
+<td><a href="#round">Round</a></td>
+<td>Возвращает число, округлённое до указанного количества знаков после десятичного разделителя.</td>
+</tr>
+<tr>
+<td><a href="#sqrt">Sqrt</a></td>
+<td>Вычисляет квадратный корень из числа.</td>
+</tr>
+<tr>
+<td><a href="#string">String</a></td>
+<td>Возвращает строковое представление значения.</td>
+</tr>
+<tr>
+<td><a href="#stringleft">StringLeft</a></td>
+<td>Возвращает символы в указанном количестве из левой стороны строки.</td>
+</tr>
+<tr>
+<td><a href="#stringlen">StringLen</a></td>
+<td>Возвращает количество символов в строке.</td>
+</tr>
+<tr>
+<td><a href="#stringlocalelower">StringLocaleLower</a></td>
+<td>Преобразует строку в нижний регистр, используя правила, специфичные для локали.</td>
+</tr>
+<tr>
+<td><a href="#stringlocaleupper">StringLocaleUpper</a></td>
+<td>Преобразует строку в верхний регистр, используя правила, специфичные для локали.</td>
+</tr>
+<tr>
+<td><a href="#stringlower">StringLower</a></td>
+<td>Преобразует строку в нижний регистр.</td>
+</tr>
+<tr>
+<td><a href="#stringmid">StringMid</a></td>
+<td>Извлекает из строки определённое количество символов.</td>
+</tr>
+<tr>
+<td><a href="#stringright">StringRight</a></td>
+<td>Возвращает символы в указанном количестве из правой стороны строки.</td>
+</tr>
+<tr>
+<td><a href="#stringsplit">StringSplit</a></td>
+<td>Разделяет строку на подстроки в зависимости от заданного разделителя.</td>
+</tr>
+<tr>
+<td><a href="#stringtrim">StringTrim</a></td>
+<td>Обрезает пробелы или определённое количество символов из начала и конца строки.</td>
+</tr>
+<tr>
+<td><a href="#stringtrimleft">StringTrimLeft</a></td>
+<td>Обрезает либо пробелы, либо определённое количество символов с левой стороны строки.</td>
+</tr>
+<tr>
+<td><a href="#stringtrimright">StringTrimRight</a></td>
+<td>Обрезает либо пробелы, либо определённое количество символов с правой стороны строки.</td>
+</tr>
+<tr>
+<td><a href="#stringupper">StringUpper</a></td>
+<td>Преобразует строку в верхний регистр.</td>
+</tr>
+<tr>
+<td><a href="#typeof">TypeOf</a></td>
+<td>Возвращает тип значения.</td>
+</tr>
+<tr>
+<td><a href="#uihide">UIHide</a></td>
+<td>Скрывает и отображает элементы управления пользовательского интерфейса плеера.</td>
+</tr>
+<tr>
+<td><a href="#varexists">VarExists</a></td>
+<td>Проверяет, существует ли переменная (определена ли она).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="abs" tabindex="-1">Abs</h4>
+<h4 id="arrayadd" tabindex="-1">ArrayAdd</h4>
+<h4 id="arraycopy" tabindex="-1">ArrayCopy</h4>
+<h4 id="arraycreate" tabindex="-1">ArrayCreate</h4>
+<h4 id="arraydel" tabindex="-1">ArrayDel</h4>
+<h4 id="arrayget" tabindex="-1">ArrayGet</h4>
+<h4 id="arraylen" tabindex="-1">ArrayLen</h4>
+<h4 id="arrayset" tabindex="-1">ArraySet</h4>
+<h4 id="arrayshuffle" tabindex="-1">ArrayShuffle</h4>
+<h4 id="boolean" tabindex="-1">Boolean</h4>
+<h4 id="ceil" tabindex="-1">Ceil</h4>
+<h4 id="date" tabindex="-1">Date</h4>
+<h4 id="dateobject" tabindex="-1">DateObject</h4>
+<h4 id="exp" tabindex="-1">Exp</h4>
+<h4 id="filecontent" tabindex="-1">FileContent</h4>
+<h4 id="fileexists" tabindex="-1">FileExists</h4>
+<h4 id="fileurl" tabindex="-1">FileURL</h4>
+<h4 id="floor" tabindex="-1">Floor</h4>
+<h4 id="functioncall" tabindex="-1">FunctionCall</h4>
+<p>Вызывает функцию с аргументами.</p>
+<pre><code>FunctionCall ( &quot;function&quot; [, param_1 [, param_2 [, param_N]]] )
+</code></pre>
+<h5 id="%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B" tabindex="-1">Параметры</h5>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td>Имя вызываемой функции в виде строки.</td>
+</tr>
+<tr>
+<td>param</td>
+<td>Аргументы, передаваемые вызываемой функции. См. примечания ниже.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B0%D0%B5%D0%BC%D0%BE%D0%B5-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5" tabindex="-1">Возвращаемое значение</h5>
+<ul>
+<li>Успех: Возвращаемое значение вызванной функции. Переменные error и error_desc могут содержать значения, если вызываемая функция их установила.</li>
+<li>Ошибка: Значения переменных error и error_desc установлены, и выполнение программы прекращается.</li>
+</ul>
+<h5 id="%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%87%D0%B0%D0%BD%D0%B8%D1%8F" tabindex="-1">Примечания</h5>
+<p>Аргументы необходимо передавать функциям по отдельности. См. пример для демонстрации.</p>
+<h5 id="%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80" tabindex="-1">Пример</h5>
+<pre><code>s_function = &quot;Max&quot;
+n_max_number = FunctionCall(s_function, 1, 2, 3)
+</code></pre>
+<h4 id="functionexists" tabindex="-1">FunctionExists</h4>
+<p>Проверяет, существует ли функция (определена ли она).</p>
+<pre><code>FunctionExists ( &quot;function&quot; )
+</code></pre>
+<h5 id="%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-1" tabindex="-1">Параметры</h5>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td>Название функции для проверки в виде строки.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B0%D0%B5%D0%BC%D0%BE%D0%B5-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-1" tabindex="-1">Возвращаемое значение</h5>
+<p>Возвращает true, если функция определена; в противном случае – false.</p>
+<h5 id="%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80-1" tabindex="-1">Пример</h5>
+<pre><code>s_function = &quot;PluginFunction&quot;
+if FunctionExists(s_function) then result = PluginFunction(123) else result = false
+</code></pre>
+<h4 id="int" tabindex="-1">Int</h4>
+<h4 id="isarray" tabindex="-1">IsArray</h4>
+<h4 id="isboolean" tabindex="-1">IsBoolean</h4>
+<h4 id="isfinite" tabindex="-1">IsFinite</h4>
+<h4 id="isinteger" tabindex="-1">IsInteger</h4>
+<h4 id="isnan" tabindex="-1">IsNaN</h4>
+<h4 id="isnumber" tabindex="-1">IsNumber</h4>
+<h4 id="isobject" tabindex="-1">IsObject</h4>
+<h4 id="isstring" tabindex="-1">IsString</h4>
+<h4 id="javascript" tabindex="-1">JavaScript</h4>
+<h4 id="log" tabindex="-1">Log</h4>
+<h4 id="log10" tabindex="-1">Log10</h4>
+<h4 id="log2" tabindex="-1">Log2</h4>
+<h4 id="max" tabindex="-1">Max</h4>
+<h4 id="min" tabindex="-1">Min</h4>
+<h4 id="number" tabindex="-1">Number</h4>
+<h4 id="objectcopy" tabindex="-1">ObjectCopy</h4>
+<h4 id="objectcreate" tabindex="-1">ObjectCreate</h4>
+<h4 id="objectdel" tabindex="-1">ObjectDel</h4>
+<h4 id="objectentries" tabindex="-1">ObjectEntries</h4>
+<h4 id="objectget" tabindex="-1">ObjectGet</h4>
+<h4 id="objectkeys" tabindex="-1">ObjectKeys</h4>
+<h4 id="objectset" tabindex="-1">ObjectSet</h4>
+<h4 id="objectvalues" tabindex="-1">ObjectValues</h4>
+<h4 id="pow" tabindex="-1">Pow</h4>
+<h4 id="round" tabindex="-1">Round</h4>
+<h4 id="sqrt" tabindex="-1">Sqrt</h4>
+<h4 id="string" tabindex="-1">String</h4>
+<h4 id="stringleft" tabindex="-1">StringLeft</h4>
+<h4 id="stringlen" tabindex="-1">StringLen</h4>
+<h4 id="stringlocalelower" tabindex="-1">StringLocaleLower</h4>
+<h4 id="stringlocaleupper" tabindex="-1">StringLocaleUpper</h4>
+<h4 id="stringlower" tabindex="-1">StringLower</h4>
+<h4 id="stringmid" tabindex="-1">StringMid</h4>
+<h4 id="stringright" tabindex="-1">StringRight</h4>
+<h4 id="stringsplit" tabindex="-1">StringSplit</h4>
+<h4 id="stringtrim" tabindex="-1">StringTrim</h4>
+<h4 id="stringtrimleft" tabindex="-1">StringTrimLeft</h4>
+<h4 id="stringtrimright" tabindex="-1">StringTrimRight</h4>
+<h4 id="stringupper" tabindex="-1">StringUpper</h4>
+<h4 id="typeof" tabindex="-1">TypeOf</h4>
+<h4 id="uihide" tabindex="-1">UIHide</h4>
+<h4 id="varexists" tabindex="-1">VarExists</h4>
+<h2 id="%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B0-%D0%B8-%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F" tabindex="-1">Авторские права и лицензия</h2>
+<p>Copyright © 2026 Никита Цейковец</p>
+<p>Документация предоставляется на условиях лицензии <a href="../../LICENSE-CC.txt">Creative Commons “С указанием авторства — С сохранением условий” версии 4.0 Международная</a> (CC BY-SA 4.0).</p>
+
+        </div>
+    </body>
+</html>

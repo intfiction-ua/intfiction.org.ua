@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>UrqW Game Development Guide | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h1 id="urqw-game-development-guide" tabindex="-1">UrqW Game Development Guide</h1>
+<p><em>(This material is part of the <a href="index.html">documentation for UrqW version 2.0</a>. There are <a href="../index.html">versions of the documentation in other languages</a> that may be more complete and up-to-date.)</em></p>
+<p><strong>Attention! This material is under development.</strong></p>
+<nav class="toc">
+<ul><li><a href="#tutorials">Tutorials</a></li><li><a href="#urql-reference">URQL Reference</a><ul><li><a href="#data-types">Data types</a></li><li><a href="#variables">Variables</a></li><li><a href="#operators">Operators</a></li><li><a href="#conditional-statements">Conditional Statements</a></li><li><a href="#keyword-reference">Keyword Reference</a></li><li><a href="#system-variables-reference">System Variables Reference</a></li><li><a href="#system-constructs-reference">System Constructs Reference</a></li><li><a href="#function-reference">Function Reference</a></li></ul></li><li><a href="#copyright-and-license">Copyright and License</a></li></ul>
+</nav>
+<h2 id="tutorials" tabindex="-1">Tutorials</h2>
+<h2 id="urql-reference" tabindex="-1">URQL Reference</h2>
+<h3 id="data-types" tabindex="-1">Data types</h3>
+<h3 id="variables" tabindex="-1">Variables</h3>
+<h3 id="operators" tabindex="-1">Operators</h3>
+<h3 id="conditional-statements" tabindex="-1">Conditional Statements</h3>
+<h3 id="keyword-reference" tabindex="-1">Keyword Reference</h3>
+<h3 id="system-variables-reference" tabindex="-1">System Variables Reference</h3>
+<h3 id="system-constructs-reference" tabindex="-1">System Constructs Reference</h3>
+<h3 id="function-reference" tabindex="-1">Function Reference</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#abs">Abs</a></td>
+<td>Calculates the absolute value of a number.</td>
+</tr>
+<tr>
+<td><a href="#arrayadd">ArrayAdd</a></td>
+<td>Adds the element or elements to the array.</td>
+</tr>
+<tr>
+<td><a href="#arraycopy">ArrayCopy</a></td>
+<td>Creates a completely independent copy of the array.</td>
+</tr>
+<tr>
+<td><a href="#arraycreate">ArrayCreate</a></td>
+<td>Creates an array of the specified length or based on JSON.</td>
+</tr>
+<tr>
+<td><a href="#arraydel">ArrayDel</a></td>
+<td>Deletes the element or elements from the array.</td>
+</tr>
+<tr>
+<td><a href="#arrayget">ArrayGet</a></td>
+<td>Returns the element from the array.</td>
+</tr>
+<tr>
+<td><a href="#arraylen">ArrayLen</a></td>
+<td>Returns the number of elements in the array.</td>
+</tr>
+<tr>
+<td><a href="#arrayset">ArraySet</a></td>
+<td>Sets the value of the element in the array.</td>
+</tr>
+<tr>
+<td><a href="#arrayshuffle">ArrayShuffle</a></td>
+<td>Shuffles an array using the Fisher-Yates algorithm.</td>
+</tr>
+<tr>
+<td><a href="#boolean">Boolean</a></td>
+<td>Returns the boolean representation of a value.</td>
+</tr>
+<tr>
+<td><a href="#ceil">Ceil</a></td>
+<td>Returns a number rounded up to the next integer.</td>
+</tr>
+<tr>
+<td><a href="#date">Date</a></td>
+<td>Returns a timestamp of the current or specified time.</td>
+</tr>
+<tr>
+<td><a href="#dateobject">DateObject</a></td>
+<td>Returns an object with date information.</td>
+</tr>
+<tr>
+<td><a href="#exp">Exp</a></td>
+<td>Calculates e to the power of a number.</td>
+</tr>
+<tr>
+<td><a href="#filecontent">FileContent</a></td>
+<td>Returns the text content of a file from a game package.</td>
+</tr>
+<tr>
+<td><a href="#fileexists">FileExists</a></td>
+<td>Checks if a file exists in a game package.</td>
+</tr>
+<tr>
+<td><a href="#fileurl">FileURL</a></td>
+<td>Returns the relative URL of a file from a game package.</td>
+</tr>
+<tr>
+<td><a href="#floor">Floor</a></td>
+<td>Returns a number rounded down to the closest integer.</td>
+</tr>
+<tr>
+<td><a href="#functioncall">FunctionCall</a></td>
+<td>Calls a function with arguments.</td>
+</tr>
+<tr>
+<td><a href="#functionexists">FunctionExists</a></td>
+<td>Checks if a function exists (is defined).</td>
+</tr>
+<tr>
+<td><a href="#int">Int</a></td>
+<td>Returns the integer part of a number by removing any fractional digits.</td>
+</tr>
+<tr>
+<td><a href="#isarray">IsArray</a></td>
+<td>Checks whether a value has the reference type array.</td>
+</tr>
+<tr>
+<td><a href="#isboolean">IsBoolean</a></td>
+<td>Checks whether a value has the primitive type boolean.</td>
+</tr>
+<tr>
+<td><a href="#isfinite">IsFinite</a></td>
+<td>Checks whether the value is a finite number.</td>
+</tr>
+<tr>
+<td><a href="#isinteger">IsInteger</a></td>
+<td>Checks whether a value is an integer.</td>
+</tr>
+<tr>
+<td><a href="#isnan">IsNaN</a></td>
+<td>Checks whether a value is NaN.</td>
+</tr>
+<tr>
+<td><a href="#isnumber">IsNumber</a></td>
+<td>Checks whether a value has the primitive type number.</td>
+</tr>
+<tr>
+<td><a href="#isobject">IsObject</a></td>
+<td>Checks whether a value has the reference type object.</td>
+</tr>
+<tr>
+<td><a href="#isstring">IsString</a></td>
+<td>Checks whether a value has the primitive type string.</td>
+</tr>
+<tr>
+<td><a href="#javascript">JavaScript</a></td>
+<td>Executes JavaScript code.</td>
+</tr>
+<tr>
+<td><a href="#log">Log</a></td>
+<td>Calculates the natural logarithm of a number.</td>
+</tr>
+<tr>
+<td><a href="#log10">Log10</a></td>
+<td>Calculates the common (decimal) logarithm of a number.</td>
+</tr>
+<tr>
+<td><a href="#log2">Log2</a></td>
+<td>Calculates the binary logarithm of a number.</td>
+</tr>
+<tr>
+<td><a href="#max">Max</a></td>
+<td>Returns the largest of the passed numbers.</td>
+</tr>
+<tr>
+<td><a href="#min">Min</a></td>
+<td>Returns the smallest of the passed numbers.</td>
+</tr>
+<tr>
+<td><a href="#number">Number</a></td>
+<td>Returns the number representation of a value.</td>
+</tr>
+<tr>
+<td><a href="#objectcopy">ObjectCopy</a></td>
+<td>Creates a completely independent copy of the object.</td>
+</tr>
+<tr>
+<td><a href="#objectcreate">ObjectCreate</a></td>
+<td>Creates an object: either empty or based on JSON.</td>
+</tr>
+<tr>
+<td><a href="#objectdel">ObjectDel</a></td>
+<td>Deletes a property (key-value pair) from the object.</td>
+</tr>
+<tr>
+<td><a href="#objectentries">ObjectEntries</a></td>
+<td>Returns an array of object properties (key-value pairs).</td>
+</tr>
+<tr>
+<td><a href="#objectget">ObjectGet</a></td>
+<td>Returns a value of the property (key) from the object.</td>
+</tr>
+<tr>
+<td><a href="#objectkeys">ObjectKeys</a></td>
+<td>Returns an array of object property names (keys).</td>
+</tr>
+<tr>
+<td><a href="#objectset">ObjectSet</a></td>
+<td>Sets the value of the property (key) in the object.</td>
+</tr>
+<tr>
+<td><a href="#objectvalues">ObjectValues</a></td>
+<td>Returns an array of object property values.</td>
+</tr>
+<tr>
+<td><a href="#pow">Pow</a></td>
+<td>Calculates a number to a power.</td>
+</tr>
+<tr>
+<td><a href="#round">Round</a></td>
+<td>Returns a number rounded to the specified number of decimal places.</td>
+</tr>
+<tr>
+<td><a href="#sqrt">Sqrt</a></td>
+<td>Calculates the square-root of a number.</td>
+</tr>
+<tr>
+<td><a href="#string">String</a></td>
+<td>Returns the string representation of a value.</td>
+</tr>
+<tr>
+<td><a href="#stringleft">StringLeft</a></td>
+<td>Returns a number of characters from the left-hand side of the string.</td>
+</tr>
+<tr>
+<td><a href="#stringlen">StringLen</a></td>
+<td>Returns a number of characters in the string.</td>
+</tr>
+<tr>
+<td><a href="#stringlocalelower">StringLocaleLower</a></td>
+<td>Converts the string to lowercase using locale-specific rules.</td>
+</tr>
+<tr>
+<td><a href="#stringlocaleupper">StringLocaleUpper</a></td>
+<td>Converts the string to uppercase using locale-specific rules.</td>
+</tr>
+<tr>
+<td><a href="#stringlower">StringLower</a></td>
+<td>Converts the string to lowercase.</td>
+</tr>
+<tr>
+<td><a href="#stringmid">StringMid</a></td>
+<td>Extracts a number of characters from the string.</td>
+</tr>
+<tr>
+<td><a href="#stringright">StringRight</a></td>
+<td>Returns a number of characters from the right-hand side of the string.</td>
+</tr>
+<tr>
+<td><a href="#stringsplit">StringSplit</a></td>
+<td>Splits up the string into substrings depending on the given delimiter.</td>
+</tr>
+<tr>
+<td><a href="#stringtrim">StringTrim</a></td>
+<td>Trims whitespace characters or a number of characters from the beginning and end of the string.</td>
+</tr>
+<tr>
+<td><a href="#stringtrimleft">StringTrimLeft</a></td>
+<td>Trims either whitespace characters or a number of characters from the left hand side of the string.</td>
+</tr>
+<tr>
+<td><a href="#stringtrimright">StringTrimRight</a></td>
+<td>Trims either whitespace characters or a number of characters from the right hand side of the string.</td>
+</tr>
+<tr>
+<td><a href="#stringupper">StringUpper</a></td>
+<td>Converts the string to uppercase.</td>
+</tr>
+<tr>
+<td><a href="#typeof">TypeOf</a></td>
+<td>Returns the type of a value.</td>
+</tr>
+<tr>
+<td><a href="#uihide">UIHide</a></td>
+<td>Hides and shows the player’s UI controls.</td>
+</tr>
+<tr>
+<td><a href="#varexists">VarExists</a></td>
+<td>Checks if a variable exists (is defined).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="abs" tabindex="-1">Abs</h4>
+<h4 id="arrayadd" tabindex="-1">ArrayAdd</h4>
+<h4 id="arraycopy" tabindex="-1">ArrayCopy</h4>
+<h4 id="arraycreate" tabindex="-1">ArrayCreate</h4>
+<h4 id="arraydel" tabindex="-1">ArrayDel</h4>
+<h4 id="arrayget" tabindex="-1">ArrayGet</h4>
+<h4 id="arraylen" tabindex="-1">ArrayLen</h4>
+<h4 id="arrayset" tabindex="-1">ArraySet</h4>
+<h4 id="arrayshuffle" tabindex="-1">ArrayShuffle</h4>
+<h4 id="boolean" tabindex="-1">Boolean</h4>
+<h4 id="ceil" tabindex="-1">Ceil</h4>
+<h4 id="date" tabindex="-1">Date</h4>
+<h4 id="dateobject" tabindex="-1">DateObject</h4>
+<h4 id="exp" tabindex="-1">Exp</h4>
+<h4 id="filecontent" tabindex="-1">FileContent</h4>
+<h4 id="fileexists" tabindex="-1">FileExists</h4>
+<h4 id="fileurl" tabindex="-1">FileURL</h4>
+<h4 id="floor" tabindex="-1">Floor</h4>
+<h4 id="functioncall" tabindex="-1">FunctionCall</h4>
+<p>Calls a function with arguments.</p>
+<pre><code>FunctionCall ( &quot;function&quot; [, param_1 [, param_2 [, param_N]]] )
+</code></pre>
+<h5 id="parameters" tabindex="-1">Parameters</h5>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td>The name of function to call as a string.</td>
+</tr>
+<tr>
+<td>param</td>
+<td>Arguments to be passed to the function being invoked. See Remarks below.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="return-value" tabindex="-1">Return Value</h5>
+<ul>
+<li>Success: The return value of the called function. Both the error variable and the error_desc variable may contain values if the called function set them.</li>
+<li>Failure: The value of the error and error_desc variables is set and program execution stops.</li>
+</ul>
+<h5 id="remarks" tabindex="-1">Remarks</h5>
+<p>Arguments must be passed to functions individually. See example for a demonstration.</p>
+<h5 id="example" tabindex="-1">Example</h5>
+<pre><code>s_function = &quot;Max&quot;
+n_max_number = FunctionCall(s_function, 1, 2, 3)
+</code></pre>
+<h4 id="functionexists" tabindex="-1">FunctionExists</h4>
+<p>Checks if a function exists (is defined).</p>
+<pre><code>FunctionExists ( &quot;function&quot; )
+</code></pre>
+<h5 id="parameters-1" tabindex="-1">Parameters</h5>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td>The name of function to check as a string.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="return-value-1" tabindex="-1">Return Value</h5>
+<p>Returns true if the function is defined; otherwise, false.</p>
+<h5 id="example-1" tabindex="-1">Example</h5>
+<pre><code>s_function = &quot;PluginFunction&quot;
+if FunctionExists(s_function) then result = PluginFunction(123) else result = false
+</code></pre>
+<h4 id="int" tabindex="-1">Int</h4>
+<h4 id="isarray" tabindex="-1">IsArray</h4>
+<h4 id="isboolean" tabindex="-1">IsBoolean</h4>
+<h4 id="isfinite" tabindex="-1">IsFinite</h4>
+<h4 id="isinteger" tabindex="-1">IsInteger</h4>
+<h4 id="isnan" tabindex="-1">IsNaN</h4>
+<h4 id="isnumber" tabindex="-1">IsNumber</h4>
+<h4 id="isobject" tabindex="-1">IsObject</h4>
+<h4 id="isstring" tabindex="-1">IsString</h4>
+<h4 id="javascript" tabindex="-1">JavaScript</h4>
+<h4 id="log" tabindex="-1">Log</h4>
+<h4 id="log10" tabindex="-1">Log10</h4>
+<h4 id="log2" tabindex="-1">Log2</h4>
+<h4 id="max" tabindex="-1">Max</h4>
+<h4 id="min" tabindex="-1">Min</h4>
+<h4 id="number" tabindex="-1">Number</h4>
+<h4 id="objectcopy" tabindex="-1">ObjectCopy</h4>
+<h4 id="objectcreate" tabindex="-1">ObjectCreate</h4>
+<h4 id="objectdel" tabindex="-1">ObjectDel</h4>
+<h4 id="objectentries" tabindex="-1">ObjectEntries</h4>
+<h4 id="objectget" tabindex="-1">ObjectGet</h4>
+<h4 id="objectkeys" tabindex="-1">ObjectKeys</h4>
+<h4 id="objectset" tabindex="-1">ObjectSet</h4>
+<h4 id="objectvalues" tabindex="-1">ObjectValues</h4>
+<h4 id="pow" tabindex="-1">Pow</h4>
+<h4 id="round" tabindex="-1">Round</h4>
+<h4 id="sqrt" tabindex="-1">Sqrt</h4>
+<h4 id="string" tabindex="-1">String</h4>
+<h4 id="stringleft" tabindex="-1">StringLeft</h4>
+<h4 id="stringlen" tabindex="-1">StringLen</h4>
+<h4 id="stringlocalelower" tabindex="-1">StringLocaleLower</h4>
+<h4 id="stringlocaleupper" tabindex="-1">StringLocaleUpper</h4>
+<h4 id="stringlower" tabindex="-1">StringLower</h4>
+<h4 id="stringmid" tabindex="-1">StringMid</h4>
+<h4 id="stringright" tabindex="-1">StringRight</h4>
+<h4 id="stringsplit" tabindex="-1">StringSplit</h4>
+<h4 id="stringtrim" tabindex="-1">StringTrim</h4>
+<h4 id="stringtrimleft" tabindex="-1">StringTrimLeft</h4>
+<h4 id="stringtrimright" tabindex="-1">StringTrimRight</h4>
+<h4 id="stringupper" tabindex="-1">StringUpper</h4>
+<h4 id="typeof" tabindex="-1">TypeOf</h4>
+<h4 id="uihide" tabindex="-1">UIHide</h4>
+<h4 id="varexists" tabindex="-1">VarExists</h4>
+<h2 id="copyright-and-license" tabindex="-1">Copyright and License</h2>
+<p>Copyright � 2026 Nikita Tseykovets</p>
+<p>The document is available under the <a href="../../LICENSE-CC.txt">Creative Commons Attribution-ShareAlike 4.0 International</a> (CC BY-SA 4.0) license.</p>
+
+        </div>
+    </body>
+</html>

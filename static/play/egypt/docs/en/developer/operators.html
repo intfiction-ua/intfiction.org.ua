@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>operators | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!--
+    Copyright (C) 2025 Nikita Tseykovets <tseikovets@rambler.ru>
+    This file is part of UrqW Documentation.
+    SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+<h1 id="operators" tabindex="-1">operators</h1>
+<p>Operator is a special symbol, keyword, or construct that performs a specific action on data (operands) or operates independently without them. It represents the minimal autonomous unit of program code.</p>
+<nav class="toc">
+<ul><li><a href="#quick-reference-of-operators-for-typical-actions">Quick Reference of Operators for Typical Actions</a><ul><li><a href="#arithmetic-operators">Arithmetic Operators</a></li><li><a href="#comparison-operators">Comparison Operators</a></li><li><a href="#logical-operators">Logical Operators</a></li></ul></li><li><a href="#precedence-of-operations">Precedence of Operations</a></li><li><a href="#complete-reference-of-operators-with-details">Complete Reference of Operators with Details</a><ul><li><a href="#-">-</a></li><li><a href="#!%3D">!=</a></li><li><a href="#%26%26">&amp;&amp;</a></li><li><a href="#(-)">( )</a></li><li><a href="#*">*</a></li><li><a href="#%2F">/</a></li><li><a href="#%3A%5Blabel%5D">:[label]</a></li><li><a href="#%5B%5B-text-%7B%7C-label-or-actions-%7D%5D%5D">[[ text {| label or actions }]]</a></li><li><a href="#%7C%7C">||</a></li><li><a href="#%2B">+</a></li><li><a href="#%3C">&lt;</a></li><li><a href="#%3C%3D">&lt;=</a></li><li><a href="#%3C%3E">&lt;&gt;</a></li><li><a href="#%3D">=</a></li><li><a href="#%3D%3D">==</a></li><li><a href="#%3E">&gt;</a></li><li><a href="#%3E%3D">&gt;=</a></li><li><a href="#and">and</a></li><li><a href="#anykey-%7Bvariable%7D">anykey {variable}</a></li><li><a href="#btn-%5Blabel-or-actions%5D%2C-%5Btext%5D">btn [label or actions], [text]</a></li><li><a href="#cls">cls</a></li><li><a href="#clsb">clsb</a></li><li><a href="#end">end</a></li><li><a href="#else">else</a></li><li><a href="#forget_procs">forget_procs</a></li><li><a href="#goto-%5Blabel%5D">goto [label]</a></li><li><a href="#if-%5Bcondition%5D-then-%5Bactions-then%5D-%7Belse-%5Bactions-else%5D%7D">if [condition] then [actions then] {else [actions else]}</a></li><li><a href="#image-%5Bfile%5D">image [file]</a></li><li><a href="#input-%5Bvariable%5D">input [variable]</a></li><li><a href="#inv--%7Bquantity%2C%7D-%5Bitem%5D">inv- {quantity,} [item]</a></li><li><a href="#inv%2B-%7Bquantity%2C%7D-%5Bitem%5D">inv+ {quantity,} [item]</a></li><li><a href="#invkill-%7Bitem%7D">invkill {item}</a></li><li><a href="#music-%5Bfile%5D">music [file]</a></li><li><a href="#not">not</a></li><li><a href="#or">or</a></li><li><a href="#p-%7Btext%7D">p {text}</a></li><li><a href="#pause-%5Bnumber-of-milliseconds%5D">pause [number of milliseconds]</a></li><li><a href="#perkill">perkill</a></li><li><a href="#play-%5Bfile%5D">play [file]</a></li><li><a href="#pln-%7Btext%7D">pln {text}</a></li><li><a href="#print-%7Btext%7D">print {text}</a></li><li><a href="#println-%7Btext%7D">println {text}</a></li><li><a href="#proc-%5Blabel%5D">proc [label]</a></li><li><a href="#quit">quit</a></li><li><a href="#save">save</a></li><li><a href="#then">then</a></li><li><a href="#varkill">varkill</a></li></ul></li></ul>
+</nav>
+<h2 id="quick-reference-of-operators-for-typical-actions" tabindex="-1">Quick Reference of Operators for Typical Actions</h2>
+<h3 id="arithmetic-operators" tabindex="-1">Arithmetic Operators</h3>
+<ul>
+<li>Addition: <a href="#%2B"><code>+</code></a></li>
+<li>Subtraction: <a href="#-"><code>-</code></a></li>
+<li>Multiplication: <a href="#*"><code>*</code></a></li>
+<li>Division: <a href="#%2F"><code>/</code></a></li>
+</ul>
+<h3 id="comparison-operators" tabindex="-1">Comparison Operators</h3>
+<ul>
+<li>Equal: <a href="#%3D"><code>=</code></a></li>
+<li>Not Equal: <a href="#!%3D"><code>!=</code></a> or <a href="#%3C%3E"><code>&lt;&gt;</code></a></li>
+<li>String Mask Comparison: <a href="#%3D%3D"><code>==</code></a></li>
+<li>Less Than: <a href="#%3C"><code>&lt;</code></a></li>
+<li>Greater Than: <a href="#%3E"><code>&gt;</code></a></li>
+<li>Less Than or Equal: <a href="#%3C%3D"><code>&lt;=</code></a></li>
+<li>Greater Than or Equal: <a href="#%3E%3D"><code>&gt;=</code></a></li>
+</ul>
+<h3 id="logical-operators" tabindex="-1">Logical Operators</h3>
+<ul>
+<li>Negation (Logical NOT): <a href="#not"><code>not</code></a></li>
+<li>Conjunction (Logical AND): <a href="#%26%26"><code>&amp;&amp;</code></a> or <a href="#and"><code>and</code></a></li>
+<li>Disjunction (Logical OR): <a href="#%7C%7C"><code>||</code></a> or <a href="#or"><code>or</code></a></li>
+</ul>
+<h2 id="precedence-of-operations" tabindex="-1">Precedence of Operations</h2>
+<p>Operators in descending order of precedence:</p>
+<ol>
+<li><a href="#(-)"><code>(</code></a> — Opening Grouping Parenthesis</li>
+<li><a href="#(-)"><code>)</code></a> — Closing Grouping Parenthesis</li>
+<li><a href="#not"><code>not</code></a> — Negation (Logical NOT)</li>
+<li><a href="#*"><code>*</code></a> — Multiplication</li>
+<li><a href="#%2F"><code>/</code></a> — Division</li>
+<li><a href="#%2B"><code>+</code></a> — Addition</li>
+<li><a href="#-"><code>-</code></a> — Subtraction</li>
+<li><a href="#%3C"><code>&lt;</code></a> — Less Than</li>
+<li><a href="#%3C%3D"><code>&lt;=</code></a> — Less Than or Equal</li>
+<li><a href="#%3E"><code>&gt;</code></a> — Greater Than</li>
+<li><a href="#%3E%3D"><code>&gt;=</code></a> — Greater Than or Equal</li>
+<li><a href="#%3D"><code>=</code></a> — Equal</li>
+<li><a href="#%3D%3D"><code>==</code></a> — String Mask Comparison</li>
+<li><a href="#!%3D"><code>!=</code></a> — Not Equal</li>
+<li><a href="#%3C%3E"><code>&lt;&gt;</code></a> — Not Equal</li>
+<li><a href="#%26%26"><code>&amp;&amp;</code></a> — Conjunction (Logical AND)</li>
+<li><a href="#and"><code>and</code></a> — Conjunction (Logical AND)</li>
+<li><a href="#%7C%7C"><code>||</code></a> — Disjunction (Logical OR)</li>
+<li><a href="#or"><code>or</code></a> — Disjunction (Logical OR)</li>
+</ol>
+<h2 id="complete-reference-of-operators-with-details" tabindex="-1">Complete Reference of Operators with Details</h2>
+<h3 id="-" tabindex="-1">-</h3>
+<h3 id="!%3D" tabindex="-1">!=</h3>
+<h3 id="%26%26" tabindex="-1">&amp;&amp;</h3>
+<h3 id="(-)" tabindex="-1">( )</h3>
+<h3 id="*" tabindex="-1">*</h3>
+<h3 id="%2F" tabindex="-1">/</h3>
+<h3 id="%3A%5Blabel%5D" tabindex="-1">:[label]</h3>
+<h3 id="%5B%5B-text-%7B%7C-label-or-actions-%7D%5D%5D" tabindex="-1">[[ text {| label or actions }]]</h3>
+<h3 id="%7C%7C" tabindex="-1">||</h3>
+<h3 id="%2B" tabindex="-1">+</h3>
+<h3 id="%3C" tabindex="-1">&lt;</h3>
+<h3 id="%3C%3D" tabindex="-1">&lt;=</h3>
+<h3 id="%3C%3E" tabindex="-1">&lt;&gt;</h3>
+<h3 id="%3D" tabindex="-1">=</h3>
+<h3 id="%3D%3D" tabindex="-1">==</h3>
+<h3 id="%3E" tabindex="-1">&gt;</h3>
+<h3 id="%3E%3D" tabindex="-1">&gt;=</h3>
+<h3 id="and" tabindex="-1">and</h3>
+<h3 id="anykey-%7Bvariable%7D" tabindex="-1">anykey {variable}</h3>
+<h3 id="btn-%5Blabel-or-actions%5D%2C-%5Btext%5D" tabindex="-1">btn [label or actions], [text]</h3>
+<h3 id="cls" tabindex="-1">cls</h3>
+<h3 id="clsb" tabindex="-1">clsb</h3>
+<h3 id="end" tabindex="-1">end</h3>
+<h3 id="else" tabindex="-1">else</h3>
+<h3 id="forget_procs" tabindex="-1">forget_procs</h3>
+<h3 id="goto-%5Blabel%5D" tabindex="-1">goto [label]</h3>
+<h3 id="if-%5Bcondition%5D-then-%5Bactions-then%5D-%7Belse-%5Bactions-else%5D%7D" tabindex="-1">if [condition] then [actions then] {else [actions else]}</h3>
+<h3 id="image-%5Bfile%5D" tabindex="-1">image [file]</h3>
+<h3 id="input-%5Bvariable%5D" tabindex="-1">input [variable]</h3>
+<h3 id="inv--%7Bquantity%2C%7D-%5Bitem%5D" tabindex="-1">inv- {quantity,} [item]</h3>
+<h3 id="inv%2B-%7Bquantity%2C%7D-%5Bitem%5D" tabindex="-1">inv+ {quantity,} [item]</h3>
+<h3 id="invkill-%7Bitem%7D" tabindex="-1">invkill {item}</h3>
+<h3 id="music-%5Bfile%5D" tabindex="-1">music [file]</h3>
+<h3 id="not" tabindex="-1">not</h3>
+<h3 id="or" tabindex="-1">or</h3>
+<h3 id="p-%7Btext%7D" tabindex="-1">p {text}</h3>
+<h3 id="pause-%5Bnumber-of-milliseconds%5D" tabindex="-1">pause [number of milliseconds]</h3>
+<h3 id="perkill" tabindex="-1">perkill</h3>
+<h3 id="play-%5Bfile%5D" tabindex="-1">play [file]</h3>
+<h3 id="pln-%7Btext%7D" tabindex="-1">pln {text}</h3>
+<h3 id="print-%7Btext%7D" tabindex="-1">print {text}</h3>
+<h3 id="println-%7Btext%7D" tabindex="-1">println {text}</h3>
+<h3 id="proc-%5Blabel%5D" tabindex="-1">proc [label]</h3>
+<h3 id="quit" tabindex="-1">quit</h3>
+<h3 id="save" tabindex="-1">save</h3>
+<h3 id="then" tabindex="-1">then</h3>
+<h3 id="varkill" tabindex="-1">varkill</h3>
+
+        </div>
+    </body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Операторы | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!--
+    Copyright (C) 2025 Nikita Tseykovets <tseikovets@rambler.ru>
+    This file is part of UrqW Documentation.
+    SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+<h1 id="%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B" tabindex="-1">Операторы</h1>
+<p>Оператор — это специальный символ, ключевое слово или конструкция, которая выполняет определённое действие над данными (операндами) или самостоятельно, без них. Представляет собой минимальную автономную единицу программного кода.</p>
+<nav class="toc">
+<ul><li><a href="#%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%B8%D0%B9-%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2-%D0%B4%D0%BB%D1%8F-%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9">Краткий справочник операторов для типовых действий</a><ul><li><a href="#%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Арифметические операторы</a></li><li><a href="#%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B-%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Операторы сравнения</a></li><li><a href="#%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Логические операторы</a></li></ul></li><li><a href="#%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D1%82-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B9">Приоритет операций</a></li><li><a href="#%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9-%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2-%D1%81-%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D0%BC%D0%B8">Полный справочник операторов с подробностями</a><ul><li><a href="#-">-</a></li><li><a href="#!%3D">!=</a></li><li><a href="#%26%26">&amp;&amp;</a></li><li><a href="#(-)">( )</a></li><li><a href="#*">*</a></li><li><a href="#%2F">/</a></li><li><a href="#%3A%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D">:[метка]</a></li><li><a href="#%5B%5B-%D1%82%D0%B5%D0%BA%D1%81%D1%82-%7B%7C-%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%7D%5D%5D">[[ текст {| метка или действия }]]</a></li><li><a href="#%7C%7C">||</a></li><li><a href="#%2B">+</a></li><li><a href="#%3C">&lt;</a></li><li><a href="#%3C%3D">&lt;=</a></li><li><a href="#%3C%3E">&lt;&gt;</a></li><li><a href="#%3D">=</a></li><li><a href="#%3D%3D">==</a></li><li><a href="#%3E">&gt;</a></li><li><a href="#%3E%3D">&gt;=</a></li><li><a href="#and">and</a></li><li><a href="#anykey-%7B%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%7D">anykey {переменная}</a></li><li><a href="#btn-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F%5D%2C-%5B%D1%82%D0%B5%D0%BA%D1%81%D1%82%5D">btn [метка или действия], [текст]</a></li><li><a href="#cls">cls</a></li><li><a href="#clsb">clsb</a></li><li><a href="#end">end</a></li><li><a href="#else">else</a></li><li><a href="#forget_procs">forget_procs</a></li><li><a href="#goto-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D">goto [метка]</a></li><li><a href="#if-%5B%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B5%5D-then-%5B%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%D1%82%D0%BE%D0%B3%D0%B4%D0%B0%5D-%7Belse-%5B%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%D0%B8%D0%BD%D0%B0%D1%87%D0%B5%5D%7D">if [условие] then [действия тогда] {else [действия иначе]}</a></li><li><a href="#image-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D">image [файл]</a></li><li><a href="#input-%5B%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%5D">input [переменная]</a></li><li><a href="#inv--%7B%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%2C%7D-%5B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%5D">inv- {количество,} [предмет]</a></li><li><a href="#inv%2B-%7B%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%2C%7D-%5B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%5D">inv+ {количество,} [предмет]</a></li><li><a href="#invkill-%7B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%7D">invkill {предмет}</a></li><li><a href="#music-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D">music [файл]</a></li><li><a href="#not">not</a></li><li><a href="#or">or</a></li><li><a href="#p-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D">p {текст}</a></li><li><a href="#pause-%5B%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%BC%D0%B8%D0%BB%D0%BB%D0%B8%D1%81%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%5D">pause [число миллисекунд]</a></li><li><a href="#perkill">perkill</a></li><li><a href="#play-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D">play [файл]</a></li><li><a href="#pln-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D">pln {текст}</a></li><li><a href="#print-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D">print {текст}</a></li><li><a href="#println-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D">println {текст}</a></li><li><a href="#proc-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D">proc [метка]</a></li><li><a href="#quit">quit</a></li><li><a href="#save">save</a></li><li><a href="#then">then</a></li><li><a href="#varkill">varkill</a></li></ul></li></ul>
+</nav>
+<h2 id="%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%B8%D0%B9-%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2-%D0%B4%D0%BB%D1%8F-%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9" tabindex="-1">Краткий справочник операторов для типовых действий</h2>
+<h3 id="%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B" tabindex="-1">Арифметические операторы</h3>
+<ul>
+<li>Сложение: <a href="#%2B"><code>+</code></a></li>
+<li>Вычитание: <a href="#-"><code>-</code></a></li>
+<li>Умножение: <a href="#*"><code>*</code></a></li>
+<li>Деление: <a href="#%2F"><code>/</code></a></li>
+</ul>
+<h3 id="%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B-%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F" tabindex="-1">Операторы сравнения</h3>
+<ul>
+<li>Равно: <a href="#%3D"><code>=</code></a></li>
+<li>Не равно: <a href="#!%3D"><code>!=</code></a> или <a href="#%3C%3E"><code>&lt;&gt;</code></a></li>
+<li>Сравнение строк по маске: <a href="#%3D%3D"><code>==</code></a></li>
+<li>Меньше: <a href="#%3C"><code>&lt;</code></a></li>
+<li>Больше: <a href="#%3E"><code>&gt;</code></a></li>
+<li>Меньше или равно: <a href="#%3C%3D"><code>&lt;=</code></a></li>
+<li>Больше или равно: <a href="#%3E%3D"><code>&gt;=</code></a></li>
+</ul>
+<h3 id="%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B" tabindex="-1">Логические операторы</h3>
+<ul>
+<li>Отрицание (логическое НЕ): <a href="#not"><code>not</code></a></li>
+<li>Конъюнкция (логическое И): <a href="#%26%26"><code>&amp;&amp;</code></a> или <a href="#and"><code>and</code></a></li>
+<li>Дизъюнкция (логическое ИЛИ): <a href="#%7C%7C"><code>||</code></a> или <a href="#or"><code>or</code></a></li>
+</ul>
+<h2 id="%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D1%82-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B9" tabindex="-1">Приоритет операций</h2>
+<p>Операторы в порядке убывания приоритета:</p>
+<ol>
+<li><a href="#(-)"><code>(</code></a> — открывающая группирующая скобка</li>
+<li><a href="#(-)"><code>)</code></a> — закрывающая группирующая скобка</li>
+<li><a href="#not"><code>not</code></a> — отрицание (логическое НЕ)</li>
+<li><a href="#*"><code>*</code></a> — умножение</li>
+<li><a href="#%2F"><code>/</code></a> — деление</li>
+<li><a href="#%2B"><code>+</code></a> — сложение</li>
+<li><a href="#-"><code>-</code></a> — вычитание</li>
+<li><a href="#%3C"><code>&lt;</code></a> — меньше</li>
+<li><a href="#%3C%3D"><code>&lt;=</code></a> — меньше или равно</li>
+<li><a href="#%3E"><code>&gt;</code></a> — больше</li>
+<li><a href="#%3E%3D"><code>&gt;=</code></a> — больше или равно</li>
+<li><a href="#%3D"><code>=</code></a> — равно</li>
+<li><a href="#%3D%3D"><code>==</code></a> — сравнение строк по маске</li>
+<li><a href="#!%3D"><code>!=</code></a> — не равно</li>
+<li><a href="#%3C%3E"><code>&lt;&gt;</code></a> — не равно</li>
+<li><a href="#%26%26"><code>&amp;&amp;</code></a> — конъюнкция (логическое И)</li>
+<li><a href="#and"><code>and</code></a> — конъюнкция (логическое И)</li>
+<li><a href="#%7C%7C"><code>||</code></a> — дизъюнкция (логическое ИЛИ)</li>
+<li><a href="#or"><code>or</code></a> — дизъюнкция (логическое ИЛИ)</li>
+</ol>
+<h2 id="%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9-%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2-%D1%81-%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D0%BC%D0%B8" tabindex="-1">Полный справочник операторов с подробностями</h2>
+<h3 id="-" tabindex="-1">-</h3>
+<h3 id="!%3D" tabindex="-1">!=</h3>
+<h3 id="%26%26" tabindex="-1">&amp;&amp;</h3>
+<h3 id="(-)" tabindex="-1">( )</h3>
+<h3 id="*" tabindex="-1">*</h3>
+<h3 id="%2F" tabindex="-1">/</h3>
+<h3 id="%3A%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D" tabindex="-1">:[метка]</h3>
+<h3 id="%5B%5B-%D1%82%D0%B5%D0%BA%D1%81%D1%82-%7B%7C-%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%7D%5D%5D" tabindex="-1">[[ текст {| метка или действия }]]</h3>
+<h3 id="%7C%7C" tabindex="-1">||</h3>
+<h3 id="%2B" tabindex="-1">+</h3>
+<h3 id="%3C" tabindex="-1">&lt;</h3>
+<h3 id="%3C%3D" tabindex="-1">&lt;=</h3>
+<h3 id="%3C%3E" tabindex="-1">&lt;&gt;</h3>
+<h3 id="%3D" tabindex="-1">=</h3>
+<h3 id="%3D%3D" tabindex="-1">==</h3>
+<h3 id="%3E" tabindex="-1">&gt;</h3>
+<h3 id="%3E%3D" tabindex="-1">&gt;=</h3>
+<h3 id="and" tabindex="-1">and</h3>
+<h3 id="anykey-%7B%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%7D" tabindex="-1">anykey {переменная}</h3>
+<h3 id="btn-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F%5D%2C-%5B%D1%82%D0%B5%D0%BA%D1%81%D1%82%5D" tabindex="-1">btn [метка или действия], [текст]</h3>
+<h3 id="cls" tabindex="-1">cls</h3>
+<h3 id="clsb" tabindex="-1">clsb</h3>
+<h3 id="end" tabindex="-1">end</h3>
+<h3 id="else" tabindex="-1">else</h3>
+<h3 id="forget_procs" tabindex="-1">forget_procs</h3>
+<h3 id="goto-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D" tabindex="-1">goto [метка]</h3>
+<h3 id="if-%5B%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B5%5D-then-%5B%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%D1%82%D0%BE%D0%B3%D0%B4%D0%B0%5D-%7Belse-%5B%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F-%D0%B8%D0%BD%D0%B0%D1%87%D0%B5%5D%7D" tabindex="-1">if [условие] then [действия тогда] {else [действия иначе]}</h3>
+<h3 id="image-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D" tabindex="-1">image [файл]</h3>
+<h3 id="input-%5B%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%5D" tabindex="-1">input [переменная]</h3>
+<h3 id="inv--%7B%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%2C%7D-%5B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%5D" tabindex="-1">inv- {количество,} [предмет]</h3>
+<h3 id="inv%2B-%7B%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%2C%7D-%5B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%5D" tabindex="-1">inv+ {количество,} [предмет]</h3>
+<h3 id="invkill-%7B%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%7D" tabindex="-1">invkill {предмет}</h3>
+<h3 id="music-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D" tabindex="-1">music [файл]</h3>
+<h3 id="not" tabindex="-1">not</h3>
+<h3 id="or" tabindex="-1">or</h3>
+<h3 id="p-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D" tabindex="-1">p {текст}</h3>
+<h3 id="pause-%5B%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%BC%D0%B8%D0%BB%D0%BB%D0%B8%D1%81%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%5D" tabindex="-1">pause [число миллисекунд]</h3>
+<h3 id="perkill" tabindex="-1">perkill</h3>
+<h3 id="play-%5B%D1%84%D0%B0%D0%B9%D0%BB%5D" tabindex="-1">play [файл]</h3>
+<h3 id="pln-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D" tabindex="-1">pln {текст}</h3>
+<h3 id="print-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D" tabindex="-1">print {текст}</h3>
+<h3 id="println-%7B%D1%82%D0%B5%D0%BA%D1%81%D1%82%7D" tabindex="-1">println {текст}</h3>
+<h3 id="proc-%5B%D0%BC%D0%B5%D1%82%D0%BA%D0%B0%5D" tabindex="-1">proc [метка]</h3>
+<h3 id="quit" tabindex="-1">quit</h3>
+<h3 id="save" tabindex="-1">save</h3>
+<h3 id="then" tabindex="-1">then</h3>
+<h3 id="varkill" tabindex="-1">varkill</h3>
+
+        </div>
+    </body>
+</html>

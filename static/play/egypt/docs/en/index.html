@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>UrqW Documentation | UrqW</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9f9f9;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .toc {
+                width: 100%;
+                padding-right: 20px;
+                border-right: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+
+            .toc ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .toc a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+            .toc a:hover {
+                text-decoration: underline;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                margin: 20px 0 10px;
+                color: #2c3e50;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.75rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            h5 {
+                font-size: 1.25rem;
+            }
+
+            h6 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f8f9fa;
+            }
+
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                margin: 15px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            code {
+                background-color: #f7f7f7;
+                padding: 2px 4px;
+                border-radius: 4px;
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    width: 100%;
+                }
+
+                .toc {
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                }
+
+                pre code, code {
+                    font-size: 1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                h4 {
+                    font-size: 1.25rem;
+                }
+
+                h5 {
+                    font-size: 1rem;
+                }
+
+                h6 {
+                    font-size: 0.875rem;
+                }
+
+                pre {
+                    padding: 10px;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+
+                code {
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                    padding: 1px 3px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!--
+    Copyright (C) 2025 Nikita Tseykovets <tseikovets@rambler.ru>
+    This file is part of UrqW Documentation.
+    SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+<h1 id="urqw-documentation" tabindex="-1">UrqW Documentation</h1>
+<p><em>(Documentation for UrqW version 1.1. There are <a href="../index.html">versions of the documentation in other languages</a> that may be more complete and up-to-date.)</em></p>
+<p>Documentation is available under the <a href="../../LICENSE-CC.txt">Creative Commons Attribution-ShareAlike 4.0 International</a> (CC BY-SA 4.0) license.</p>
+<p><strong>Attention! This material is under development.</strong></p>
+<p>UrqW is a text-based game engine and URQL interpreter that supports compatibility modes with RipURQ 1.4, URQ_DOS 1.35 and AkURQ 1.28.</p>
+<p>This documentation contains information for those who want to play games in UrqW, create their own games, and publish their own and other people’s games written in URQL.</p>
+<nav class="toc">
+<ul><li><a href="#urqw-for-players">UrqW for Players</a></li><li><a href="#urqw-for-game-developers">UrqW for Game Developers</a><ul><li><a href="#getting-started-with-urqw">Getting Started with UrqW</a></li><li><a href="#making-a-game-for-urqw">Making a Game for UrqW</a></li><li><a href="#urql-programming-language-reference">URQL Programming Language Reference</a></li><li><a href="#plugins">Plugins</a></li></ul></li><li><a href="#urqw-for-game-publishers">UrqW for Game Publishers</a></li><li><a href="#other-information">Other Information</a></li></ul>
+</nav>
+<h2 id="urqw-for-players" tabindex="-1">UrqW for Players</h2>
+<ul>
+<li>How to Play</li>
+<li>Setting up UrqW</li>
+<li>Accessibility Support</li>
+<li>Compatibility with Games for Other URQ Interpreters</li>
+</ul>
+<h2 id="urqw-for-game-developers" tabindex="-1">UrqW for Game Developers</h2>
+<h3 id="getting-started-with-urqw" tabindex="-1">Getting Started with UrqW</h3>
+<ul>
+<li>URQ Philosophy and Principles</li>
+<li>Project Structure and Workflow</li>
+<li>URQ and UrqW Basic Concepts</li>
+</ul>
+<h3 id="making-a-game-for-urqw" tabindex="-1">Making a Game for UrqW</h3>
+<h3 id="urql-programming-language-reference" tabindex="-1">URQL Programming Language Reference</h3>
+<ul>
+<li>Variables and Data Types</li>
+<li><a href="developer/operators.html">Operators</a></li>
+<li><a href="developer/system_variables.html">System Variables</a></li>
+<li><a href="developer/system_constructs.html">System Constructs</a></li>
+<li>Inventory</li>
+</ul>
+<h3 id="plugins" tabindex="-1">Plugins</h3>
+<ul>
+<li>Plugin Features</li>
+<li>Review of Some Plugins</li>
+<li>Developing Your Own Plugins</li>
+</ul>
+<h2 id="urqw-for-game-publishers" tabindex="-1">UrqW for Game Publishers</h2>
+<ul>
+<li>Preparing the Game for Publication</li>
+<li>Adding the Game to the Catalog</li>
+<li>Separate Publication of the Game with a Built-in Interpreter</li>
+</ul>
+<h2 id="other-information" tabindex="-1">Other Information</h2>
+<ul>
+<li><a href="other/authors.html">Authors of the UrqW Documentation</a></li>
+<li><a href="../../CHANGELOG.html">Changelog for UrqW</a></li>
+</ul>
+
+        </div>
+    </body>
+</html>
